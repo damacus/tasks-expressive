@@ -1,0 +1,76 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: tasks-expressive
+  namespace: home
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/controller: tasks-expressive
+      app.kubernetes.io/instance: tasks-expressive
+      app.kubernetes.io/name: tasks-expressive
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        # NetworkPolicy matches destination Pod containerPort, not Service port 80.
+        - port: 8080
+          protocol: TCP
+---
+# App egress: DNS + dedicated CloudNativePG cluster + Zitadel OIDC
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tasks-expressive-egress
+  namespace: home
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/controller: tasks-expressive
+      app.kubernetes.io/instance: tasks-expressive
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: home
+            k8s:cnpg.io/cluster: tasks-expressive-db
+            k8s:cnpg.io/podRole: instance
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    # Uncomment if enabling optional Google Tasks two-way sync:
+    # - toFQDNs:
+    #     - matchName: oauth2.googleapis.com
+    #     - matchName: tasks.googleapis.com
+    #     - matchName: www.googleapis.com
+    #   toPorts:
+    #     - ports:
+    #         - port: "443"
+    #           protocol: TCP
+    - toFQDNs:
+        - matchName: zitadel.damacus.io
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP

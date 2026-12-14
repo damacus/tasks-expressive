@@ -1,0 +1,37 @@
+# Optional dedicated CloudNativePG Cluster for Tasks Expressive on ARM64 K3s.
+# Intentionally excluded from deploy/k8s/kustomization.yaml so clusters with an
+# existing shared CNPG instance can provision a Database CRD + managed role instead.
+#
+# When applied, CNPG automatically creates the Secret `tasks-expressive-db-app`
+# containing the `uri` key referenced by `deploy/k8s/deployment.yaml` (`DATABASE_URL`).
+#
+# Optional strict DB TLS verification (`verify-ca`):
+#   Mount Secret `tasks-expressive-db-ca` (`ca.crt`) into the app container and set
+#   `PGSSLROOTCERT=/etc/ssl/cnpg/ca.crt` + `PGSSLMODE=verify-ca`.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: tasks-expressive-db
+  labels:
+    app.kubernetes.io/name: tasks-expressive-db
+    app.kubernetes.io/part-of: tasks-expressive
+spec:
+  # Use 1 instance for minimal home-lab footprint, or 2-3 instances for HA failover.
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.2
+
+  bootstrap:
+    initdb:
+      database: tasks
+      owner: tasks
+
+  storage:
+    size: 2Gi
+    # storageClass: local-path
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 512Mi

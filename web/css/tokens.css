@@ -1,0 +1,332 @@
+/* ==========================================================================
+   MATERIAL 3 EXPRESSIVE + GEMINI AMBIENT DESIGN TOKENS
+   ========================================================================== */
+:root {
+  --spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-gentle: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Glass & Translucent Defaults (overridden by data-ambient="off") */
+  --glass-blur: blur(24px) saturate(140%);
+  --glass-border-light: rgba(255, 255, 255, 0.58);
+  --glass-border-dark: rgba(255, 255, 255, 0.09);
+}
+
+/* ---------------- THEME 1: FROST (Cool Nordic Slate-Blue / Ice) ---------------- */
+[data-theme="frost"][data-mode="light"] {
+  --md-sys-color-primary: #2D5DA1;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #D6E3FF;
+  --md-sys-color-on-primary-container: #001B3E;
+  --md-sys-color-secondary: #535F70;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #D7E3F8;
+  --md-sys-color-on-secondary-container: #101C2B;
+  --md-sys-color-tertiary: #6B5778;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #F3DAFF;
+  --md-sys-color-on-tertiary-container: #251431;
+  --md-sys-color-error: #BA1A1A;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #FFDAD6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-surface: #F4F7FE;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #EEF3FC;
+  --md-sys-color-surface-container: #E7EEF9;
+  --md-sys-color-surface-container-high: #E0E8F5;
+  --md-sys-color-surface-container-highest: #D9E2F0;
+  --md-sys-color-on-surface: #141923;
+  --md-sys-color-on-surface-variant: #434B59;
+  --md-sys-color-outline: #727B8A;
+  --md-sys-color-outline-variant: #C2CAD8;
+  --md-sys-color-inverse-surface: #292F3A;
+  --md-sys-color-inverse-on-surface: #EFF2F9;
+  --md-sys-color-inverse-primary: #A9C7FF;
+
+  /* Gemini Ambient Orbs — Frost Light */
+  --orb-1: rgba(96, 165, 250, 0.42);
+  --orb-2: rgba(129, 140, 248, 0.36);
+  --orb-3: rgba(56, 189, 248, 0.34);
+  --orb-4: rgba(192, 132, 252, 0.28);
+  --glass-border: var(--glass-border-light);
+}
+
+[data-theme="frost"][data-mode="dark"] {
+  --md-sys-color-primary: #A9C7FF;
+  --md-sys-color-on-primary: #003063;
+  --md-sys-color-primary-container: #0D478A;
+  --md-sys-color-on-primary-container: #D6E3FF;
+  --md-sys-color-secondary: #BBC7DB;
+  --md-sys-color-on-secondary: #253140;
+  --md-sys-color-secondary-container: #384659;
+  --md-sys-color-on-secondary-container: #D7E3F8;
+  --md-sys-color-tertiary: #D7BEE4;
+  --md-sys-color-on-tertiary: #3B2948;
+  --md-sys-color-tertiary-container: #523F5F;
+  --md-sys-color-on-tertiary-container: #F3DAFF;
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000A;
+  --md-sys-color-on-error-container: #FFDAD6;
+  --md-sys-color-surface: #0C1018;
+  --md-sys-color-surface-container-lowest: #101520;
+  --md-sys-color-surface-container-low: #151B27;
+  --md-sys-color-surface-container: #1A2130;
+  --md-sys-color-surface-container-high: #232B3C;
+  --md-sys-color-surface-container-highest: #2C3548;
+  --md-sys-color-on-surface: #E4E8F2;
+  --md-sys-color-on-surface-variant: #B9C2D3;
+  --md-sys-color-outline: #8892A4;
+  --md-sys-color-outline-variant: #3D4657;
+  --md-sys-color-inverse-surface: #E4E8F2;
+  --md-sys-color-inverse-on-surface: #252B36;
+  --md-sys-color-inverse-primary: #2D5DA1;
+
+  /* Gemini Ambient Orbs — Frost Dark */
+  --orb-1: rgba(37, 99, 235, 0.34);
+  --orb-2: rgba(79, 70, 229, 0.30);
+  --orb-3: rgba(2, 132, 199, 0.28);
+  --orb-4: rgba(124, 58, 237, 0.24);
+  --glass-border: var(--glass-border-dark);
+}
+
+/* ---------------- THEME 2: SAGE (Earthy Eucalyptus Green) ---------------- */
+[data-theme="sage"][data-mode="light"] {
+  --md-sys-color-primary: #2D6A4F;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #B7F0D0;
+  --md-sys-color-on-primary-container: #002114;
+  --md-sys-color-secondary: #4E6356;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #D0E8D8;
+  --md-sys-color-on-secondary-container: #0B1F15;
+  --md-sys-color-tertiary: #3D6373;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #C1E8FB;
+  --md-sys-color-on-tertiary-container: #001F29;
+  --md-sys-color-error: #BA1A1A;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #FFDAD6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-surface: #F3FAF5;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #ECF5EE;
+  --md-sys-color-surface-container: #E5EFE8;
+  --md-sys-color-surface-container-high: #DDEAE1;
+  --md-sys-color-surface-container-highest: #D6E3DA;
+  --md-sys-color-on-surface: #151E18;
+  --md-sys-color-on-surface-variant: #3E4B42;
+  --md-sys-color-outline: #6E7B72;
+  --md-sys-color-outline-variant: #BCC9C0;
+  --md-sys-color-inverse-surface: #2A322D;
+  --md-sys-color-inverse-on-surface: #ECF3EE;
+  --md-sys-color-inverse-primary: #9BD4B5;
+
+  /* Gemini Ambient Orbs — Sage Light */
+  --orb-1: rgba(52, 211, 153, 0.36);
+  --orb-2: rgba(45, 212, 191, 0.34);
+  --orb-3: rgba(163, 230, 53, 0.25);
+  --orb-4: rgba(56, 189, 248, 0.26);
+  --glass-border: var(--glass-border-light);
+}
+
+[data-theme="sage"][data-mode="dark"] {
+  --md-sys-color-primary: #9BD4B5;
+  --md-sys-color-on-primary: #003824;
+  --md-sys-color-primary-container: #0E5138;
+  --md-sys-color-on-primary-container: #B7F0D0;
+  --md-sys-color-secondary: #B4CCBC;
+  --md-sys-color-on-secondary: #20352A;
+  --md-sys-color-secondary-container: #364B3F;
+  --md-sys-color-on-secondary-container: #D0E8D8;
+  --md-sys-color-tertiary: #A5CCDF;
+  --md-sys-color-on-tertiary: #073543;
+  --md-sys-color-tertiary-container: #244C5B;
+  --md-sys-color-on-tertiary-container: #C1E8FB;
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000A;
+  --md-sys-color-on-error-container: #FFDAD6;
+  --md-sys-color-surface: #0C130F;
+  --md-sys-color-surface-container-lowest: #101813;
+  --md-sys-color-surface-container-low: #151E19;
+  --md-sys-color-surface-container: #1A241E;
+  --md-sys-color-surface-container-high: #232E28;
+  --md-sys-color-surface-container-highest: #2C3831;
+  --md-sys-color-on-surface: #E0E8E2;
+  --md-sys-color-on-surface-variant: #B8C7BD;
+  --md-sys-color-outline: #85948A;
+  --md-sys-color-outline-variant: #3D4A42;
+  --md-sys-color-inverse-surface: #E0E8E2;
+  --md-sys-color-inverse-on-surface: #29312C;
+  --md-sys-color-inverse-primary: #2D6A4F;
+
+  /* Gemini Ambient Orbs — Sage Dark */
+  --orb-1: rgba(16, 185, 129, 0.30);
+  --orb-2: rgba(13, 148, 136, 0.28);
+  --orb-3: rgba(101, 163, 13, 0.22);
+  --orb-4: rgba(2, 132, 199, 0.24);
+  --glass-border: var(--glass-border-dark);
+}
+
+/* ---------------- THEME 3: TERRACOTTA (Warm Clay / Peach) ---------------- */
+[data-theme="terracotta"][data-mode="light"] {
+  --md-sys-color-primary: #9C4221;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #FFDBD0;
+  --md-sys-color-on-primary-container: #380D00;
+  --md-sys-color-secondary: #77574D;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #FFDBD0;
+  --md-sys-color-on-secondary-container: #2C150E;
+  --md-sys-color-tertiary: #6B5D2F;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #F5E1A7;
+  --md-sys-color-on-tertiary-container: #231B00;
+  --md-sys-color-error: #BA1A1A;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #FFDAD6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-surface: #FFF7F4;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #FDF0EB;
+  --md-sys-color-surface-container: #F7E8E3;
+  --md-sys-color-surface-container-high: #F1E1DC;
+  --md-sys-color-surface-container-highest: #EAD9D3;
+  --md-sys-color-on-surface: #231815;
+  --md-sys-color-on-surface-variant: #54433E;
+  --md-sys-color-outline: #85726C;
+  --md-sys-color-outline-variant: #D8C1B9;
+  --md-sys-color-inverse-surface: #392D2A;
+  --md-sys-color-inverse-on-surface: #FFEDE8;
+  --md-sys-color-inverse-primary: #FFB59D;
+
+  /* Gemini Ambient Orbs — Terracotta Light */
+  --orb-1: rgba(251, 146, 60, 0.38);
+  --orb-2: rgba(244, 114, 182, 0.30);
+  --orb-3: rgba(251, 191, 36, 0.30);
+  --orb-4: rgba(248, 113, 113, 0.28);
+  --glass-border: var(--glass-border-light);
+}
+
+[data-theme="terracotta"][data-mode="dark"] {
+  --md-sys-color-primary: #FFB59D;
+  --md-sys-color-on-primary: #5C1A00;
+  --md-sys-color-primary-container: #7D2D0E;
+  --md-sys-color-on-primary-container: #FFDBD0;
+  --md-sys-color-secondary: #E7BDB1;
+  --md-sys-color-on-secondary: #442A22;
+  --md-sys-color-secondary-container: #5D4037;
+  --md-sys-color-on-secondary-container: #FFDBD0;
+  --md-sys-color-tertiary: #D8C58D;
+  --md-sys-color-on-tertiary: #3A2F05;
+  --md-sys-color-tertiary-container: #52451A;
+  --md-sys-color-on-tertiary-container: #F5E1A7;
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000A;
+  --md-sys-color-on-error-container: #FFDAD6;
+  --md-sys-color-surface: #170F0D;
+  --md-sys-color-surface-container-lowest: #1D1311;
+  --md-sys-color-surface-container-low: #231815;
+  --md-sys-color-surface-container: #2A1E1B;
+  --md-sys-color-surface-container-high: #342724;
+  --md-sys-color-surface-container-highest: #3E302C;
+  --md-sys-color-on-surface: #F2E0DA;
+  --md-sys-color-on-surface-variant: #D5BFB8;
+  --md-sys-color-outline: #9E8A84;
+  --md-sys-color-outline-variant: #52423D;
+  --md-sys-color-inverse-surface: #F2E0DA;
+  --md-sys-color-inverse-on-surface: #392D2A;
+  --md-sys-color-inverse-primary: #9C4221;
+
+  /* Gemini Ambient Orbs — Terracotta Dark */
+  --orb-1: rgba(234, 88, 12, 0.30);
+  --orb-2: rgba(219, 39, 119, 0.24);
+  --orb-3: rgba(217, 119, 6, 0.24);
+  --orb-4: rgba(220, 38, 38, 0.22);
+  --glass-border: var(--glass-border-dark);
+}
+
+/* ---------------- THEME 4: IRIS (Soft Violet / Lavender) ---------------- */
+[data-theme="iris"][data-mode="light"] {
+  --md-sys-color-primary: #5256A9;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #E0E0FF;
+  --md-sys-color-on-primary-container: #0B0D63;
+  --md-sys-color-secondary: #5C5D72;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #E1E0F9;
+  --md-sys-color-on-secondary-container: #191A2C;
+  --md-sys-color-tertiary: #78536B;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #FFD8EE;
+  --md-sys-color-on-tertiary-container: #2E1126;
+  --md-sys-color-error: #BA1A1A;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #FFDAD6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-surface: #FAF7FF;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #F4F0FA;
+  --md-sys-color-surface-container: #EDE9F5;
+  --md-sys-color-surface-container-high: #E6E2F0;
+  --md-sys-color-surface-container-highest: #DFDBEA;
+  --md-sys-color-on-surface: #1A1A23;
+  --md-sys-color-on-surface-variant: #464552;
+  --md-sys-color-outline: #777684;
+  --md-sys-color-outline-variant: #C6C4D2;
+  --md-sys-color-inverse-surface: #2F2F38;
+  --md-sys-color-inverse-on-surface: #F2EFF8;
+  --md-sys-color-inverse-primary: #BEC2FF;
+
+  /* Gemini Ambient Orbs — Iris Light */
+  --orb-1: rgba(167, 139, 250, 0.42);
+  --orb-2: rgba(244, 114, 182, 0.30);
+  --orb-3: rgba(129, 140, 248, 0.36);
+  --orb-4: rgba(96, 165, 250, 0.28);
+  --glass-border: var(--glass-border-light);
+}
+
+[data-theme="iris"][data-mode="dark"] {
+  --md-sys-color-primary: #BEC2FF;
+  --md-sys-color-on-primary: #222578;
+  --md-sys-color-primary-container: #3A3D8F;
+  --md-sys-color-on-primary-container: #E0E0FF;
+  --md-sys-color-secondary: #C5C4DD;
+  --md-sys-color-on-secondary: #2E2F42;
+  --md-sys-color-secondary-container: #444559;
+  --md-sys-color-on-secondary-container: #E1E0F9;
+  --md-sys-color-tertiary: #E7B9D5;
+  --md-sys-color-on-tertiary: #46263B;
+  --md-sys-color-tertiary-container: #5F3C53;
+  --md-sys-color-on-tertiary-container: #FFD8EE;
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000A;
+  --md-sys-color-on-error-container: #FFDAD6;
+  --md-sys-color-surface: #111019;
+  --md-sys-color-surface-container-lowest: #161520;
+  --md-sys-color-surface-container-low: #1B1A26;
+  --md-sys-color-surface-container: #21202E;
+  --md-sys-color-surface-container-high: #2A2939;
+  --md-sys-color-surface-container-highest: #343345;
+  --md-sys-color-on-surface: #E5E3F0;
+  --md-sys-color-on-surface-variant: #C4C2D2;
+  --md-sys-color-outline: #8F8E9E;
+  --md-sys-color-outline-variant: #454454;
+  --md-sys-color-inverse-surface: #E5E3F0;
+  --md-sys-color-inverse-on-surface: #2F2F38;
+  --md-sys-color-inverse-primary: #5256A9;
+
+  /* Gemini Ambient Orbs — Iris Dark */
+  --orb-1: rgba(124, 58, 237, 0.36);
+  --orb-2: rgba(219, 39, 119, 0.25);
+  --orb-3: rgba(79, 70, 229, 0.32);
+  --orb-4: rgba(37, 99, 235, 0.26);
+  --glass-border: var(--glass-border-dark);
+}

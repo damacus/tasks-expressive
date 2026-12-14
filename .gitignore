@@ -1,0 +1,32 @@
+# Go build artifacts, binaries, and test coverage
+/tasks-expressive
+/bin/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+
+# Frontend build dependencies and logs
+web/build/node_modules/
+npm-debug.log*
+
+# Local environment files and unencrypted secrets
+# (keeps secret-dev.yaml and *.example.yaml templates tracked)
+.env
+.env.*
+deploy/local/secret-oidc.yaml
+deploy/k8s/secret.yaml
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

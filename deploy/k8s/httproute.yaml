@@ -1,0 +1,68 @@
+# Cilium Gateway API HTTPRoute for internal home-lab access.
+#
+# Notes:
+# - Update parentRefs (name, namespace, sectionName) to match your cluster's Cilium Gateway.
+# - Ensure the target Gateway listener's `allowedRoutes.namespaces` permits this app's namespace.
+# - Cilium Envoy terminates TLS at the Gateway and forwards X-Forwarded-Proto/Host headers;
+#   the Deployment sets TRUST_PROXY_HEADERS=true and COOKIE_SECURE=true accordingly.
+# - HTTP -> HTTPS redirects are expected to be handled globally on the Gateway's HTTP listener.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: tasks-expressive-internal
+  labels:
+    app.kubernetes.io/name: tasks-expressive
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: cilium-internal       # Placeholder: internal Cilium Gateway name
+      namespace: kube-system      # Placeholder: namespace hosting the Gateway
+      sectionName: https          # Placeholder: HTTPS listener sectionName on the Gateway
+  hostnames:
+    - tasks.ironstone.casa
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: tasks-expressive
+          port: 80
+
+# ---------------------------------------------------------------------------
+# Optional External Exposure (tasks.damacus.io)
+# ---------------------------------------------------------------------------
+# Kept as a separate HTTPRoute rather than adding a second parentRef above so
+# that `tasks.ironstone.casa` is never advertised on the external Gateway.
+#
+# When enabling BOTH internal and external hostnames simultaneously:
+#   1. Register both callback URLs in your OIDC identity provider:
+#        - https://tasks.ironstone.casa/auth/callback
+#        - https://tasks.damacus.io/auth/callback
+#   2. Set OIDC_ALLOWED_REDIRECT_URLS in `tasks-expressive-oidc` Secret to include both.
+#
+# ---
+# apiVersion: gateway.networking.k8s.io/v1
+# kind: HTTPRoute
+# metadata:
+#   name: tasks-expressive-external
+#   labels:
+#     app.kubernetes.io/name: tasks-expressive
+# spec:
+#   parentRefs:
+#     - group: gateway.networking.k8s.io
+#       kind: Gateway
+#       name: cilium-external       # Placeholder: external Cilium Gateway name
+#       namespace: kube-system      # Placeholder: namespace hosting the Gateway
+#       sectionName: https          # Placeholder: HTTPS listener sectionName on the Gateway
+#   hostnames:
+#     - tasks.damacus.io
+#   rules:
+#     - matches:
+#         - path:
+#             type: PathPrefix
+#             value: /
+#       backendRefs:
+#         - name: tasks-expressive
+#           port: 80

@@ -1,0 +1,803 @@
+/* ==========================================================================
+   GEMINI-STYLE FLOATING AMBIENT BACKGROUND LAYER
+   ========================================================================== */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 500ms var(--ease-standard);
+}
+
+[data-ambient="off"] .ambient-canvas {
+  opacity: 0;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, background;
+  transition: background 900ms var(--ease-standard);
+}
+
+.ambient-orb-1 {
+  width: 56vw;
+  height: 56vw;
+  min-width: 420px;
+  min-height: 420px;
+  max-width: 820px;
+  max-height: 820px;
+  top: -18%;
+  left: -10%;
+  background: radial-gradient(circle at 40% 40%, var(--orb-1) 0%, transparent 70%);
+  filter: blur(100px);
+  animation: orbDrift1 24s ease-in-out infinite alternate;
+}
+
+.ambient-orb-2 {
+  width: 52vw;
+  height: 52vw;
+  min-width: 380px;
+  min-height: 380px;
+  max-width: 780px;
+  max-height: 780px;
+  top: 12%;
+  right: -12%;
+  background: radial-gradient(circle at 50% 50%, var(--orb-2) 0%, transparent 70%);
+  filter: blur(115px);
+  animation: orbDrift2 29s ease-in-out infinite alternate;
+}
+
+.ambient-orb-3 {
+  width: 48vw;
+  height: 48vw;
+  min-width: 360px;
+  min-height: 360px;
+  max-width: 740px;
+  max-height: 740px;
+  bottom: -20%;
+  left: 22%;
+  background: radial-gradient(circle at 50% 50%, var(--orb-3) 0%, transparent 70%);
+  filter: blur(125px);
+  animation: orbDrift3 34s ease-in-out infinite alternate;
+}
+
+.ambient-orb-4 {
+  width: 40vw;
+  height: 40vw;
+  min-width: 300px;
+  min-height: 300px;
+  max-width: 620px;
+  max-height: 620px;
+  bottom: -8%;
+  right: 10%;
+  background: radial-gradient(circle at 50% 50%, var(--orb-4) 0%, transparent 70%);
+  filter: blur(95px);
+  animation: orbDrift4 21s ease-in-out infinite alternate;
+}
+
+@keyframes orbDrift1 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(8vw, 6vh, 0) scale(1.1); }
+  100% { transform: translate3d(3vw, 12vh, 0) scale(0.95); }
+}
+
+@keyframes orbDrift2 {
+  0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+  50%  { transform: translate3d(-9vw, 8vh, 0) scale(0.94); }
+  100% { transform: translate3d(-4vw, -6vh, 0) scale(1.08); }
+}
+
+@keyframes orbDrift3 {
+  0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+  50%  { transform: translate3d(-6vw, -9vh, 0) scale(1.12); }
+  100% { transform: translate3d(7vw, -4vh, 0) scale(1); }
+}
+
+@keyframes orbDrift4 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-7vw, -7vh, 0) scale(1.08); }
+  100% { transform: translate3d(4vw, -10vh, 0) scale(0.92); }
+}
+
+/* ==========================================================================
+   TRANSLUCENT MATERIAL 3 SURFACES (AMBIENT ON vs. OPAQUE AMBIENT OFF)
+   ========================================================================== */
+.m3-surface-topbar {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface) 64%, transparent);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background-color 350ms var(--ease-standard), border-color 350ms var(--ease-standard);
+}
+
+.m3-surface-sidebar {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface) 58%, transparent);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  transition: background-color 350ms var(--ease-standard), border-color 350ms var(--ease-standard);
+}
+
+.m3-surface-canvas {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 62%, transparent);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  transition: background-color 350ms var(--ease-standard), border-color 350ms var(--ease-standard);
+}
+
+.m3-surface-group {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  transition: background-color 300ms var(--ease-standard), border-color 300ms var(--ease-standard);
+}
+
+.m3-surface-card {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 76%, transparent);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid var(--glass-border);
+}
+
+.m3-surface-inspector {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 74%, transparent);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  border: 1px solid var(--glass-border);
+}
+
+.m3-surface-pill {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 70%, transparent);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid var(--glass-border);
+}
+
+/* When Ambient Mode is OFF: Crisp, solid Material 3 tonal surfaces */
+[data-ambient="off"] .m3-surface-topbar {
+  background-color: var(--md-sys-color-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+[data-ambient="off"] .m3-surface-sidebar {
+  background-color: var(--md-sys-color-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: transparent;
+}
+[data-ambient="off"] .m3-surface-canvas {
+  background-color: var(--md-sys-color-surface-container-low);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: transparent;
+}
+[data-ambient="off"] .m3-surface-group {
+  background-color: var(--md-sys-color-surface-container);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: transparent;
+}
+[data-ambient="off"] .m3-surface-card {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: transparent;
+}
+[data-ambient="off"] .m3-surface-inspector {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: var(--md-sys-color-outline-variant);
+}
+[data-ambient="off"] .m3-surface-pill {
+  background-color: var(--md-sys-color-surface-container-high);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: transparent;
+}
+
+/* ==========================================================================
+   BASE & TYPOGRAPHY
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color 350ms var(--ease-standard), color 300ms var(--ease-standard);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.material-symbols-rounded {
+  font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+  transition: font-variation-settings 220ms var(--spring-snappy), transform 220ms var(--spring-snappy);
+}
+
+.material-symbols-rounded.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--md-sys-color-outline) 40%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--md-sys-color-outline) 70%, transparent);
+}
+
+/* Reserve scrollbar gutter so adding/removing tasks never shifts centered layout horizontally */
+#main-scroll-area,
+.inspector-scroll-body {
+  scrollbar-gutter: stable;
+}
+
+/* ==========================================================================
+   M3 EXPRESSIVE SHAPE-MORPHING CONTROLS & SPRING ANIMATIONS
+   ========================================================================== */
+
+/* 1. Morphing Checkbox: Rounded Square -> Circle Pop */
+.m3-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--md-sys-color-outline);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition:
+    border-radius 360ms var(--spring-snappy),
+    background-color 220ms var(--ease-standard),
+    border-color 220ms var(--ease-standard),
+    transform 320ms var(--spring-snappy);
+}
+
+.m3-checkbox:hover {
+  border-color: var(--md-sys-color-primary);
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+  transform: scale(1.08);
+}
+
+.m3-checkbox:active { transform: scale(0.88); }
+
+.m3-checkbox.checked {
+  border-radius: 50%;
+  background-color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.m3-checkbox.checked.just-checked {
+  animation: checkPop 420ms var(--spring-snappy);
+}
+
+.m3-checkbox .check-icon {
+  font-size: 16px;
+  opacity: 0;
+  transform: scale(0.3) rotate(-25deg);
+  transition: opacity 180ms ease, transform 340ms var(--spring-snappy);
+}
+
+.m3-checkbox.checked .check-icon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.m3-checkbox.checked.just-checked::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px dashed var(--md-sys-color-primary);
+  opacity: 0;
+  animation: burstRing 480ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+@keyframes burstRing {
+  0% { transform: scale(0.5) rotate(0deg); opacity: 0.7; }
+  100% { transform: scale(1.35) rotate(45deg); opacity: 0; }
+}
+
+/* 2. Morphing Filter Chips: Pill <-> Rounded-Square */
+.m3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 70%, transparent);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition:
+    border-radius 320ms var(--spring-snappy),
+    background-color 220ms var(--ease-standard),
+    color 220ms var(--ease-standard),
+    border-color 220ms var(--ease-standard),
+    transform 240ms var(--spring-snappy);
+}
+
+.m3-chip:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 85%, transparent);
+}
+
+.m3-chip:active { transform: scale(0.95); }
+
+.m3-chip.active {
+  border-radius: 11px;
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* 3. Segmented View Switcher */
+.m3-segmented {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 9999px;
+  gap: 4px;
+}
+
+.m3-segmented-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition:
+    background-color 240ms var(--ease-standard),
+    color 240ms var(--ease-standard),
+    transform 260ms var(--spring-snappy);
+}
+
+.m3-segmented-btn.active {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--md-sys-color-primary) 32%, transparent);
+}
+
+.m3-segmented-btn:active { transform: scale(0.95); }
+
+/* 4. Navigation Rail Pill Item */
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+  font-size: 0.885rem;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition:
+    background-color 220ms var(--ease-standard),
+    color 220ms var(--ease-standard),
+    transform 220ms var(--spring-snappy);
+}
+
+.nav-item:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 75%, transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.nav-item.active {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+.nav-item:active { transform: scale(0.97); }
+
+/* 5. Task Row Card */
+.task-card {
+  border-radius: 20px;
+  transition:
+    transform 280ms var(--spring-snappy),
+    background-color 200ms var(--ease-standard),
+    border-color 200ms var(--ease-standard),
+    box-shadow 220ms var(--ease-standard);
+}
+
+.task-card:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 92%, var(--md-sys-color-primary) 5%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.task-card.selected {
+  border-color: var(--md-sys-color-primary) !important;
+  background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 36%, var(--md-sys-color-surface-container-lowest)) !important;
+}
+
+/* 6. Expressive FAB & Expanding Menu */
+.fab-main {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transition:
+    border-radius 360ms var(--spring-snappy),
+    transform 360ms var(--spring-snappy),
+    background-color 240ms var(--ease-standard),
+    color 240ms var(--ease-standard);
+}
+
+.fab-main:hover { transform: scale(1.06); }
+
+.fab-main.open {
+  border-radius: 50%;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.fab-main .fab-icon { transition: transform 380ms var(--spring-snappy); }
+.fab-main.open .fab-icon { transform: rotate(135deg); }
+
+.fab-action-item {
+  opacity: 0;
+  transform: translateY(18px) scale(0.85);
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--ease-standard),
+    transform 380ms var(--spring-snappy);
+}
+
+.fab-menu.open .fab-action-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.fab-menu.open .fab-action-item:nth-child(1) { transition-delay: 70ms; }
+.fab-menu.open .fab-action-item:nth-child(2) { transition-delay: 35ms; }
+.fab-menu.open .fab-action-item:nth-child(3) { transition-delay: 0ms; }
+
+/* 7. Palette Seed Swatch Morph */
+.palette-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 320ms var(--spring-snappy),
+    border-radius 320ms var(--spring-snappy),
+    box-shadow 220ms ease;
+}
+
+.palette-swatch:hover { transform: scale(1.16); }
+
+.palette-swatch.active {
+  border-radius: 7px;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 4px var(--md-sys-color-primary);
+}
+
+/* 8. Ambient Toggle Button Active State */
+.ambient-toggle-btn {
+  transition:
+    background-color 240ms var(--ease-standard),
+    color 240ms var(--ease-standard),
+    border-radius 320ms var(--spring-snappy),
+    transform 240ms var(--spring-snappy);
+}
+.ambient-toggle-btn:active { transform: scale(0.94); }
+.ambient-toggle-btn.active {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: transparent;
+}
+
+/* 9. Snackbar Animation */
+.m3-snackbar {
+  transform: translate(-50%, 120%);
+  opacity: 0;
+  transition: transform 380ms var(--spring-snappy), opacity 220ms ease;
+  pointer-events: none;
+}
+
+.m3-snackbar.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 10. Kanban Drag Highlight */
+.kanban-col.drag-over {
+  outline: 2px dashed var(--md-sys-color-primary);
+  outline-offset: -4px;
+  background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 40%, var(--md-sys-color-surface-container));
+}
+
+/* 11. Full-Screen Frosted Focus Mode & Auth Overlay */
+.focus-overlay {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface) 42%, transparent);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  transition: opacity 320ms var(--ease-standard);
+}
+
+.focus-glass-card {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 72%, transparent);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.14);
+}
+
+[data-ambient="off"] .focus-glass-card {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeSlideUp 320ms var(--spring-gentle) both; }
+
+/* Calm micro-entrance for newly inserted task cards & groups (no overshoot / sibling jump) */
+@keyframes taskCardEnter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.task-card-enter {
+  animation: taskCardEnter 180ms var(--ease-standard) both;
+}
+
+@keyframes groupFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.group-enter {
+  animation: groupFadeIn 180ms var(--ease-standard) both;
+}
+
+/* 12. User Menu Popover & Google Tasks Sync */
+.user-menu-popover {
+  width: 17.5rem;
+  transform-origin: top right;
+  animation: fadeSlideUp 180ms var(--spring-gentle) both;
+}
+
+.user-sync-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: 2px solid var(--md-sys-color-surface);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.user-sync-dot.syncing {
+  background-color: var(--md-sys-color-primary);
+  animation: gsyncPulse 1.4s ease-in-out infinite;
+}
+
+.user-sync-dot.error {
+  background-color: var(--md-sys-color-error);
+}
+
+@keyframes gsyncPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.22); opacity: 0.72; }
+}
+
+@keyframes gsyncSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.gsync-spin {
+  animation: gsyncSpin 1.15s linear infinite;
+}
+
+.gsync-card {
+  border-radius: 16px;
+  padding: 0.625rem 0.75rem;
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.gsync-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gsync-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.gsync-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.gsync-badge-connected {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.gsync-badge-syncing {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.gsync-badge-error {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.gsync-badge-off {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 80%, transparent);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.gsync-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.gsync-email {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gsync-subtext {
+  font-size: 0.7rem;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.82;
+  line-height: 1.35;
+}
+
+.gsync-error-box {
+  border-radius: 12px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.gsync-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.gsync-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-standard), color 180ms var(--ease-standard), transform 180ms var(--spring-snappy), opacity 160ms ease;
+}
+
+.gsync-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.gsync-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.gsync-btn-primary {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  flex: 1 1 auto;
+}
+
+.gsync-btn-primary:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.gsync-btn-secondary {
+  background-color: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 75%, transparent);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.gsync-btn-secondary:hover:not(:disabled) {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.gsync-btn-full {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .task-card-enter,
+  .group-enter,
+  .user-sync-dot.syncing,
+  .gsync-spin {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,11 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: tasks-expressive-app
+  namespace: home
+spec:
+  name: tasks
+  owner: tasks
+  cluster:
+    name: tasks-expressive-db

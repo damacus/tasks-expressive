@@ -1,0 +1,105 @@
+---
+# bjw-s app-template (5.3.0) values for local Docker Desktop Kubernetes testing.
+# Mirrors deploy/home-ops/tasks-expressive/app/helmrelease.yaml so the exact same
+# chart structure, probes, securityContext, and env wiring are exercised locally.
+defaultPodOptions:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+
+controllers:
+  tasks-expressive:
+    type: deployment
+    strategy: RollingUpdate
+    rollingUpdate:
+      unavailable: 0
+      surge: 1
+    containers:
+      app:
+        image:
+          repository: tasks-expressive
+          tag: local
+          pullPolicy: Never
+        envFrom:
+          # Provided by deploy/local/secret-dev.yaml (DEV_AUTH_BYPASS=true)
+          # or your local copy of deploy/local/secret-oidc.example.yaml.
+          - secretRef:
+              name: tasks-expressive-oidc
+        env:
+          TZ: "Europe/London"
+          PORT: "8080"
+          COOKIE_SECURE: "false"
+          TRUST_PROXY_HEADERS: "true"
+          AUTO_MIGRATE: "true"
+          DATABASE_URL:
+            valueFrom:
+              secretKeyRef:
+                name: tasks-expressive-db-app
+                key: uri
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+              - ALL
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /healthz
+                port: 8080
+              periodSeconds: 15
+              timeoutSeconds: 3
+              failureThreshold: 3
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /healthz?ready=1
+                port: 8080
+              periodSeconds: 10
+              timeoutSeconds: 3
+              failureThreshold: 3
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /healthz?ready=1
+                port: 8080
+              periodSeconds: 2
+              timeoutSeconds: 3
+              failureThreshold: 30
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            memory: 128Mi
+
+service:
+  app:
+    controller: tasks-expressive
+    ports:
+      http:
+        port: 80
+        targetPort: 8080
+
+# Disabled locally (docker-desktop has no Gateway API CRDs); use kubectl port-forward.
+route:
+  app:
+    enabled: false
+
+persistence:
+  tmp:
+    type: emptyDir
+    globalMounts:
+      - path: /tmp

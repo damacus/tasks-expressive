@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="frost" data-mode="light" data-ambient="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks Expressive — Material 3 + Gemini Ambient</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Expressive Display), Inter (Crisp UI), Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       MATERIAL 3 EXPRESSIVE + GEMINI AMBIENT DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-gentle: cubic-bezier(0.22, 1.28, 0.36, 1);
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Glass & Translucent Defaults (overridden by data-ambient="off") */
+      --glass-blur: blur(24px) saturate(140%);
+      --glass-border-light: rgba(255, 255, 255, 0.58);
+      --glass-border-dark: rgba(255, 255, 255, 0.09);
+    }
+
+    /* ---------------- THEME 1: FROST (Cool Nordic Slate-Blue / Ice) ---------------- */
+    [data-theme="frost"][data-mode="light"] {
+      --md-sys-color-primary: #2D5DA1;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #D6E3FF;
+      --md-sys-color-on-primary-container: #001B3E;
+      --md-sys-color-secondary: #535F70;
+      --md-sys-color-on-secondary: #FFFFFF;
+      --md-sys-color-secondary-container: #D7E3F8;
+      --md-sys-color-on-secondary-container: #101C2B;
+      --md-sys-color-tertiary: #6B5778;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #F3DAFF;
+      --md-sys-color-on-tertiary-container: #251431;
+      --md-sys-color-error: #BA1A1A;
+      --md-sys-color-on-error: #FFFFFF;
+      --md-sys-color-error-container: #FFDAD6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #F4F7FE;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #EEF3FC;
+      --md-sys-color-surface-container: #E7EEF9;
+      --md-sys-color-surface-container-high: #E0E8F5;
+      --md-sys-color-surface-container-highest: #D9E2F0;
+      --md-sys-color-on-surface: #141923;
+      --md-sys-color-on-surface-variant: #434B59;
+      --md-sys-color-outline: #727B8A;
+      --md-sys-color-outline-variant: #C2CAD8;
+      --md-sys-color-inverse-surface: #292F3A;
+      --md-sys-color-inverse-on-surface: #EFF2F9;
+      --md-sys-color-inverse-primary: #A9C7FF;
+
+      /* Gemini Ambient Orbs — Frost Light */
+      --orb-1: rgba(96, 165, 250, 0.42);
+      --orb-2: rgba(129, 140, 248, 0.36);
+      --orb-3: rgba(56, 189, 248, 0.34);
+      --orb-4: rgba(192, 132, 252, 0.28);
+      --glass-border: var(--glass-border-light);
+    }
+
+    [data-theme="frost"][data-mode="dark"] {
+      --md-sys-color-primary: #A9C7FF;
+      --md-sys-color-on-primary: #003063;
+      --md-sys-color-primary-container: #0D478A;
+      --md-sys-color-on-primary-container: #D6E3FF;
+      --md-sys-color-secondary: #BBC7DB;
+      --md-sys-color-on-secondary: #253140;
+      --md-sys-color-secondary-container: #384659;
+      --md-sys-color-on-secondary-container: #D7E3F8;
+      --md-sys-color-tertiary: #D7BEE4;
+      --md-sys-color-on-tertiary: #3B2948;
+      --md-sys-color-tertiary-container: #523F5F;
+      --md-sys-color-on-tertiary-container: #F3DAFF;
+      --md-sys-color-error: #FFB4AB;
+      --md-sys-color-on-error: #690005;
+      --md-sys-color-error-container: #93000A;
+      --md-sys-color-on-error-container: #FFDAD6;
+      --md-sys-color-surface: #0C1018;
+      --md-sys-color-surface-container-lowest: #101520;
+      --md-sys-color-surface-container-low: #151B27;
+      --md-sys-color-surface-container: #1A2130;
+      --md-sys-color-surface-container-high: #232B3C;
+      --md-sys-color-surface-container-highest: #2C3548;
+      --md-sys-color-on-surface: #E4E8F2;
+      --md-sys-color-on-surface-variant: #B9C2D3;
+      --md-sys-color-outline: #8892A4;
+      --md-sys-color-outline-variant: #3D4657;
+      --md-sys-color-inverse-surface: #E4E8F2;
+      --md-sys-color-inverse-on-surface: #252B36;
+      --md-sys-color-inverse-primary: #2D5DA1;
+
+      /* Gemini Ambient Orbs — Frost Dark */
+      --orb-1: rgba(37, 99, 235, 0.34);
+      --orb-2: rgba(79, 70, 229, 0.30);
+      --orb-3: rgba(2, 132, 199, 0.28);
+      --orb-4: rgba(124, 58, 237, 0.24);
+      --glass-border: var(--glass-border-dark);
+    }
+
+    /* ---------------- THEME 2: SAGE (Earthy Eucalyptus Green) ---------------- */
+    [data-theme="sage"][data-mode="light"] {
+      --md-sys-color-primary: #2D6A4F;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #B7F0D0;
+      --md-sys-color-on-primary-container: #002114;
+      --md-sys-color-secondary: #4E6356;
+      --md-sys-color-on-secondary: #FFFFFF;
+      --md-sys-color-secondary-container: #D0E8D8;
+      --md-sys-color-on-secondary-container: #0B1F15;
+      --md-sys-color-tertiary: #3D6373;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #C1E8FB;
+      --md-sys-color-on-tertiary-container: #001F29;
+      --md-sys-color-error: #BA1A1A;
+      --md-sys-color-on-error: #FFFFFF;
+      --md-sys-color-error-container: #FFDAD6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #F3FAF5;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #ECF5EE;
+      --md-sys-color-surface-container: #E5EFE8;
+      --md-sys-color-surface-container-high: #DDEAE1;
+      --md-sys-color-surface-container-highest: #D6E3DA;
+      --md-sys-color-on-surface: #151E18;
+      --md-sys-color-on-surface-variant: #3E4B42;
+      --md-sys-color-outline: #6E7B72;
+      --md-sys-color-outline-variant: #BCC9C0;
+      --md-sys-color-inverse-surface: #2A322D;
+      --md-sys-color-inverse-on-surface: #ECF3EE;
+      --md-sys-color-inverse-primary: #9BD4B5;
+
+      /* Gemini Ambient Orbs — Sage Light */
+      --orb-1: rgba(52, 211, 153, 0.36);
+      --orb-2: rgba(45, 212, 191, 0.34);
+      --orb-3: rgba(163, 230, 53, 0.25);
+      --orb-4: rgba(56, 189, 248, 0.26);
+      --glass-border: var(--glass-border-light);
+    }
+
+    [data-theme="sage"][data-mode="dark"] {
+      --md-sys-color-primary: #9BD4B5;
+      --md-sys-color-on-primary: #003824;
+      --md-sys-color-primary-container: #0E5138;
+      --md-sys-color-on-primary-container: #B7F0D0;
+      --md-sys-color-secondary: #B4CCBC;
+      --md-sys-color-on-secondary: #20352A;
+      --md-sys-color-secondary-container: #364B3F;
+      --md-sys-color-on-secondary-container: #D0E8D8;
+      --md-sys-color-tertiary: #A5CCDF;
+      --md-sys-color-on-tertiary: #073543;
+      --md-sys-color-tertiary-container: #244C5B;
+      --md-sys-color-on-tertiary-container: #C1E8FB;
+      --md-sys-color-error: #FFB4AB;
+      --md-sys-color-on-error: #690005;
+      --md-sys-color-error-container: #93000A;
+      --md-sys-color-on-error-container: #FFDAD6;
+      --md-sys-color-surface: #0C130F;
+      --md-sys-color-surface-container-lowest: #101813;
+      --md-sys-color-surface-container-low: #151E19;
+      --md-sys-color-surface-container: #1A241E;
+      --md-sys-color-surface-container-high: #232E28;
+      --md-sys-color-surface-container-highest: #2C3831;
+      --md-sys-color-on-surface: #E0E8E2;
+      --md-sys-color-on-surface-variant: #B8C7BD;
+      --md-sys-color-outline: #85948A;
+      --md-sys-color-outline-variant: #3D4A42;
+      --md-sys-color-inverse-surface: #E0E8E2;
+      --md-sys-color-inverse-on-surface: #29312C;
+      --md-sys-color-inverse-primary: #2D6A4F;
+
+      /* Gemini Ambient Orbs — Sage Dark */
+      --orb-1: rgba(16, 185, 129, 0.30);
+      --orb-2: rgba(13, 148, 136, 0.28);
+      --orb-3: rgba(101, 163, 13, 0.22);
+      --orb-4: rgba(2, 132, 199, 0.24);
+      --glass-border: var(--glass-border-dark);
+    }
+
+    /* ---------------- THEME 3: TERRACOTTA (Warm Clay / Peach) ---------------- */
+    [data-theme="terracotta"][data-mode="light"] {
+      --md-sys-color-primary: #9C4221;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #FFDBD0;
+      --md-sys-color-on-primary-container: #380D00;
+      --md-sys-color-secondary: #77574D;
+      --md-sys-color-on-secondary: #FFFFFF;
+      --md-sys-color-secondary-container: #FFDBD0;
+      --md-sys-color-on-secondary-container: #2C150E;
+      --md-sys-color-tertiary: #6B5D2F;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #F5E1A7;
+      --md-sys-color-on-tertiary-container: #231B00;
+      --md-sys-color-error: #BA1A1A;
+      --md-sys-color-on-error: #FFFFFF;
+      --md-sys-color-error-container: #FFDAD6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #FFF7F4;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #FDF0EB;
+      --md-sys-color-surface-container: #F7E8E3;
+      --md-sys-color-surface-container-high: #F1E1DC;
+      --md-sys-color-surface-container-highest: #EAD9D3;
+      --md-sys-color-on-surface: #231815;
+      --md-sys-color-on-surface-variant: #54433E;
+      --md-sys-color-outline: #85726C;
+      --md-sys-color-outline-variant: #D8C1B9;
+      --md-sys-color-inverse-surface: #392D2A;
+      --md-sys-color-inverse-on-surface: #FFEDE8;
+      --md-sys-color-inverse-primary: #FFB59D;
+
+      /* Gemini Ambient Orbs — Terracotta Light */
+      --orb-1: rgba(251, 146, 60, 0.38);
+      --orb-2: rgba(244, 114, 182, 0.30);
+      --orb-3: rgba(251, 191, 36, 0.30);
+      --orb-4: rgba(248, 113, 113, 0.28);
+      --glass-border: var(--glass-border-light);
+    }
+
+    [data-theme="terracotta"][data-mode="dark"] {
+      --md-sys-color-primary: #FFB59D;
+      --md-sys-color-on-primary: #5C1A00;
+      --md-sys-color-primary-container: #7D2D0E;
+      --md-sys-color-on-primary-container: #FFDBD0;
+      --md-sys-color-secondary: #E7BDB1;
+      --md-sys-color-on-secondary: #442A22;
+      --md-sys-color-secondary-container: #5D4037;
+      --md-sys-color-on-secondary-container: #FFDBD0;
+      --md-sys-color-tertiary: #D8C58D;
+      --md-sys-color-on-tertiary: #3A2F05;
+      --md-sys-color-tertiary-container: #52451A;
+      --md-sys-color-on-tertiary-container: #F5E1A7;
+      --md-sys-color-error: #FFB4AB;
+      --md-sys-color-on-error: #690005;
+      --md-sys-color-error-container: #93000A;
+      --md-sys-color-on-error-container: #FFDAD6;
+      --md-sys-color-surface: #170F0D;
+      --md-sys-color-surface-container-lowest: #1D1311;
+      --md-sys-color-surface-container-low: #231815;
+      --md-sys-color-surface-container: #2A1E1B;
+      --md-sys-color-surface-container-high: #342724;
+      --md-sys-color-surface-container-highest: #3E302C;
+      --md-sys-color-on-surface: #F2E0DA;
+      --md-sys-color-on-surface-variant: #D5BFB8;
+      --md-sys-color-outline: #9E8A84;
+      --md-sys-color-outline-variant: #52423D;
+      --md-sys-color-inverse-surface: #F2E0DA;
+      --md-sys-color-inverse-on-surface: #392D2A;
+      --md-sys-color-inverse-primary: #9C4221;
+
+      /* Gemini Ambient Orbs — Terracotta Dark */
+      --orb-1: rgba(234, 88, 12, 0.30);
+      --orb-2: rgba(219, 39, 119, 0.24);
+      --orb-3: rgba(217, 119, 6, 0.24);
+      --orb-4: rgba(220, 38, 38, 0.22);
+      --glass-border: var(--glass-border-dark);
+    }
+
+    /* ---------------- THEME 4: IRIS (Soft Violet / Lavender) ---------------- */
+    [data-theme="iris"][data-mode="light"] {
+      --md-sys-color-primary: #5256A9;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #E0E0FF;
+      --md-sys-color-on-primary-container: #0B0D63;
+      --md-sys-color-secondary: #5C5D72;
+      --md-sys-color-on-secondary: #FFFFFF;
+      --md-sys-color-secondary-container: #E1E0F9;
+      --md-sys-color-on-secondary-container: #191A2C;
+      --md-sys-color-tertiary: #78536B;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #FFD8EE;
+      --md-sys-color-on-tertiary-container: #2E1126;
+      --md-sys-color-error: #BA1A1A;
+      --md-sys-color-on-error: #FFFFFF;
+      --md-sys-color-error-container: #FFDAD6;
+      --md-sys-color-on-error-container: #410002;
+      --md-sys-color-surface: #FAF7FF;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #F4F0FA;
+      --md-sys-color-surface-container: #EDE9F5;
+      --md-sys-color-surface-container-high: #E6E2F0;
+      --md-sys-color-surface-container-highest: #DFDBEA;
+      --md-sys-color-on-surface: #1A1A23;
+      --md-sys-color-on-surface-variant: #464552;
+      --md-sys-color-outline: #777684;
+      --md-sys-color-outline-variant: #C6C4D2;
+      --md-sys-color-inverse-surface: #2F2F38;
+      --md-sys-color-inverse-on-surface: #F2EFF8;
+      --md-sys-color-inverse-primary: #BEC2FF;
+
+      /* Gemini Ambient Orbs — Iris Light */
+      --orb-1: rgba(167, 139, 250, 0.42);
+      --orb-2: rgba(244, 114, 182, 0.30);
+      --orb-3: rgba(129, 140, 248, 0.36);
+      --orb-4: rgba(96, 165, 250, 0.28);
+      --glass-border: var(--glass-border-light);
+    }
+
+    [data-theme="iris"][data-mode="dark"] {
+      --md-sys-color-primary: #BEC2FF;
+      --md-sys-color-on-primary: #222578;
+      --md-sys-color-primary-container: #3A3D8F;
+      --md-sys-color-on-primary-container: #E0E0FF;
+      --md-sys-color-secondary: #C5C4DD;
+      --md-sys-color-on-secondary: #2E2F42;
+      --md-sys-color-secondary-container: #444559;
+      --md-sys-color-on-secondary-container: #E1E0F9;
+      --md-sys-color-tertiary: #E7B9D5;
+      --md-sys-color-on-tertiary: #46263B;
+      --md-sys-color-tertiary-container: #5F3C53;
+      --md-sys-color-on-tertiary-container: #FFD8EE;
+      --md-sys-color-error: #FFB4AB;
+      --md-sys-color-on-error: #690005;
+      --md-sys-color-error-container: #93000A;
+      --md-sys-color-on-error-container: #FFDAD6;
+      --md-sys-color-surface: #111019;
+      --md-sys-color-surface-container-lowest: #161520;
+      --md-sys-color-surface-container-low: #1B1A26;
+      --md-sys-color-surface-container: #21202E;
+      --md-sys-color-surface-container-high: #2A2939;
+      --md-sys-color-surface-container-highest: #343345;
+      --md-sys-color-on-surface: #E5E3F0;
+      --md-sys-color-on-surface-variant: #C4C2D2;
+      --md-sys-color-outline: #8F8E9E;
+      --md-sys-color-outline-variant: #454454;
+      --md-sys-color-inverse-surface: #E5E3F0;
+      --md-sys-color-inverse-on-surface: #2F2F38;
+      --md-sys-color-inverse-primary: #5256A9;
+
+      /* Gemini Ambient Orbs — Iris Dark */
+      --orb-1: rgba(124, 58, 237, 0.36);
+      --orb-2: rgba(219, 39, 119, 0.25);
+      --orb-3: rgba(79, 70, 229, 0.32);
+      --orb-4: rgba(37, 99, 235, 0.26);
+      --glass-border: var(--glass-border-dark);
+    }
+
+    /* ==========================================================================
+       GEMINI-STYLE FLOATING AMBIENT BACKGROUND LAYER
+       ========================================================================== */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 500ms var(--ease-standard);
+    }
+
+    [data-ambient="off"] .ambient-canvas {
+      opacity: 0;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, background;
+      transition: background 900ms var(--ease-standard);
+    }
+
+    .ambient-orb-1 {
+      width: 56vw;
+      height: 56vw;
+      min-width: 420px;
+      min-height: 420px;
+      max-width: 820px;
+      max-height: 820px;
+      top: -18%;
+      left: -10%;
+      background: radial-gradient(circle at 40% 40%, var(--orb-1) 0%, transparent 70%);
+      filter: blur(100px);
+      animation: orbDrift1 24s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-2 {
+      width: 52vw;
+      height: 52vw;
+      min-width: 380px;
+      min-height: 380px;
+      max-width: 780px;
+      max-height: 780px;
+      top: 12%;
+      right: -12%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-2) 0%, transparent 70%);
+      filter: blur(115px);
+      animation: orbDrift2 29s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-3 {
+      width: 48vw;
+      height: 48vw;
+      min-width: 360px;
+      min-height: 360px;
+      max-width: 740px;
+      max-height: 740px;
+      bottom: -20%;
+      left: 22%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-3) 0%, transparent 70%);
+      filter: blur(125px);
+      animation: orbDrift3 34s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-4 {
+      width: 40vw;
+      height: 40vw;
+      min-width: 300px;
+      min-height: 300px;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: -8%;
+      right: 10%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-4) 0%, transparent 70%);
+      filter: blur(95px);
+      animation: orbDrift4 21s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbDrift1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(8vw, 6vh, 0) scale(1.1); }
+      100% { transform: translate3d(3vw, 12vh, 0) scale(0.95); }
+    }
+
+    @keyframes orbDrift2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+      50%  { transform: translate3d(-9vw, 8vh, 0) scale(0.94); }
+      100% { transform: translate3d(-4vw, -6vh, 0) scale(1.08); }
+    }
+
+    @keyframes orbDrift3 {
+      0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+      50%  { transform: translate3d(-6vw, -9vh, 0) scale(1.12); }
+      100% { transform: translate3d(7vw, -4vh, 0) scale(1); }
+    }
+
+    @keyframes orbDrift4 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-7vw, -7vh, 0) scale(1.08); }
+      100% { transform: translate3d(4vw, -10vh, 0) scale(0.92); }
+    }
+
+    /* ==========================================================================
+       TRANSLUCENT MATERIAL 3 SURFACES (AMBIENT ON vs. OPAQUE AMBIENT OFF)
+       ========================================================================== */
+    .m3-surface-topbar {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 64%, transparent);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background-color 350ms var(--ease-standard), border-color 350ms var(--ease-standard);
+    }
+
+    .m3-surface-sidebar {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 58%, transparent);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      transition: background-color 350ms var(--ease-standard), border-color 350ms var(--ease-standard);
+    }
+
+    .m3-surface-canvas {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 62%, transparent);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      transition: background-color 350ms var(--ease-standard), border-color 350ms var(--ease-standard);
+    }
+
+    .m3-surface-group {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container) 62%, transparent);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      transition: background-color 300ms var(--ease-standard), border-color 300ms var(--ease-standard);
+    }
+
+    .m3-surface-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 76%, transparent);
+      backdrop-filter: blur(16px) saturate(130%);
+      -webkit-backdrop-filter: blur(16px) saturate(130%);
+      border: 1px solid var(--glass-border);
+    }
+
+    .m3-surface-inspector {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 74%, transparent);
+      backdrop-filter: blur(28px) saturate(145%);
+      -webkit-backdrop-filter: blur(28px) saturate(145%);
+      border: 1px solid var(--glass-border);
+    }
+
+    .m3-surface-pill {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 70%, transparent);
+      backdrop-filter: blur(16px) saturate(130%);
+      -webkit-backdrop-filter: blur(16px) saturate(130%);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* When Ambient Mode is OFF: Crisp, solid Material 3 tonal surfaces */
+    [data-ambient="off"] .m3-surface-topbar {
+      background-color: var(--md-sys-color-surface);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom-color: transparent;
+    }
+    [data-ambient="off"] .m3-surface-sidebar {
+      background-color: var(--md-sys-color-surface);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: transparent;
+    }
+    [data-ambient="off"] .m3-surface-canvas {
+      background-color: var(--md-sys-color-surface-container-low);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: transparent;
+    }
+    [data-ambient="off"] .m3-surface-group {
+      background-color: var(--md-sys-color-surface-container);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: transparent;
+    }
+    [data-ambient="off"] .m3-surface-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: transparent;
+    }
+    [data-ambient="off"] .m3-surface-inspector {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: var(--md-sys-color-outline-variant);
+    }
+    [data-ambient="off"] .m3-surface-pill {
+      background-color: var(--md-sys-color-surface-container-high);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       BASE & TYPOGRAPHY
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-body);
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      transition: background-color 350ms var(--ease-standard), color 300ms var(--ease-standard);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+      transition: font-variation-settings 220ms var(--spring-snappy), transform 220ms var(--spring-snappy);
+    }
+
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--md-sys-color-outline) 40%, transparent);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--md-sys-color-outline) 70%, transparent);
+    }
+
+    /* ==========================================================================
+       M3 EXPRESSIVE SHAPE-MORPHING CONTROLS & SPRING ANIMATIONS
+       ========================================================================== */
+
+    /* 1. Morphing Checkbox: Rounded Square -> Circle Pop */
+    .m3-checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--md-sys-color-outline);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition:
+        border-radius 360ms var(--spring-snappy),
+        background-color 220ms var(--ease-standard),
+        border-color 220ms var(--ease-standard),
+        transform 320ms var(--spring-snappy);
+    }
+
+    .m3-checkbox:hover {
+      border-color: var(--md-sys-color-primary);
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+      transform: scale(1.08);
+    }
+
+    .m3-checkbox:active { transform: scale(0.88); }
+
+    .m3-checkbox.checked {
+      border-radius: 50%;
+      background-color: var(--md-sys-color-primary);
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      animation: checkPop 420ms var(--spring-snappy);
+    }
+
+    .m3-checkbox .check-icon {
+      font-size: 16px;
+      opacity: 0;
+      transform: scale(0.3) rotate(-25deg);
+      transition: opacity 180ms ease, transform 340ms var(--spring-snappy);
+    }
+
+    .m3-checkbox.checked .check-icon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .m3-checkbox.checked::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px dashed var(--md-sys-color-primary);
+      opacity: 0;
+      animation: burstRing 480ms ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.8); }
+      55% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes burstRing {
+      0% { transform: scale(0.5) rotate(0deg); opacity: 0.7; }
+      100% { transform: scale(1.35) rotate(45deg); opacity: 0; }
+    }
+
+    /* 2. Morphing Filter Chips: Pill <-> Rounded-Square */
+    .m3-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 70%, transparent);
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+      transition:
+        border-radius 320ms var(--spring-snappy),
+        background-color 220ms var(--ease-standard),
+        color 220ms var(--ease-standard),
+        border-color 220ms var(--ease-standard),
+        transform 240ms var(--spring-snappy);
+    }
+
+    .m3-chip:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 85%, transparent);
+    }
+
+    .m3-chip:active { transform: scale(0.95); }
+
+    .m3-chip.active {
+      border-radius: 11px;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* 3. Segmented View Switcher */
+    .m3-segmented {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 9999px;
+      gap: 4px;
+    }
+
+    .m3-segmented-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition:
+        background-color 240ms var(--ease-standard),
+        color 240ms var(--ease-standard),
+        transform 260ms var(--spring-snappy);
+    }
+
+    .m3-segmented-btn.active {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--md-sys-color-primary) 32%, transparent);
+    }
+
+    .m3-segmented-btn:active { transform: scale(0.95); }
+
+    /* 4. Navigation Rail Pill Item */
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9999px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-weight: 500;
+      font-size: 0.885rem;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition:
+        background-color 220ms var(--ease-standard),
+        color 220ms var(--ease-standard),
+        transform 220ms var(--spring-snappy);
+    }
+
+    .nav-item:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 75%, transparent);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-item.active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-weight: 600;
+    }
+
+    .nav-item:active { transform: scale(0.97); }
+
+    /* 5. Task Row Card */
+    .task-card {
+      border-radius: 20px;
+      transition:
+        transform 280ms var(--spring-snappy),
+        background-color 200ms var(--ease-standard),
+        border-color 200ms var(--ease-standard),
+        box-shadow 220ms var(--ease-standard);
+    }
+
+    .task-card:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 92%, var(--md-sys-color-primary) 5%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .task-card.selected {
+      border-color: var(--md-sys-color-primary) !important;
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 36%, var(--md-sys-color-surface-container-lowest)) !important;
+    }
+
+    /* 6. Expressive FAB & Expanding Menu */
+    .fab-main {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      transition:
+        border-radius 360ms var(--spring-snappy),
+        transform 360ms var(--spring-snappy),
+        background-color 240ms var(--ease-standard),
+        color 240ms var(--ease-standard);
+    }
+
+    .fab-main:hover { transform: scale(1.06); }
+
+    .fab-main.open {
+      border-radius: 50%;
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .fab-main .fab-icon { transition: transform 380ms var(--spring-snappy); }
+    .fab-main.open .fab-icon { transform: rotate(135deg); }
+
+    .fab-action-item {
+      opacity: 0;
+      transform: translateY(18px) scale(0.85);
+      pointer-events: none;
+      transition:
+        opacity 220ms var(--ease-standard),
+        transform 380ms var(--spring-snappy);
+    }
+
+    .fab-menu.open .fab-action-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .fab-menu.open .fab-action-item:nth-child(1) { transition-delay: 70ms; }
+    .fab-menu.open .fab-action-item:nth-child(2) { transition-delay: 35ms; }
+    .fab-menu.open .fab-action-item:nth-child(3) { transition-delay: 0ms; }
+
+    /* 7. Palette Seed Swatch Morph */
+    .palette-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        transform 320ms var(--spring-snappy),
+        border-radius 320ms var(--spring-snappy),
+        box-shadow 220ms ease;
+    }
+
+    .palette-swatch:hover { transform: scale(1.16); }
+
+    .palette-swatch.active {
+      border-radius: 7px;
+      transform: scale(1.1);
+      box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 4px var(--md-sys-color-primary);
+    }
+
+    /* 8. Ambient Toggle Button Active State */
+    .ambient-toggle-btn {
+      transition:
+        background-color 240ms var(--ease-standard),
+        color 240ms var(--ease-standard),
+        border-radius 320ms var(--spring-snappy),
+        transform 240ms var(--spring-snappy);
+    }
+    .ambient-toggle-btn:active { transform: scale(0.94); }
+    .ambient-toggle-btn.active {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+    }
+
+    /* 9. Snackbar Animation */
+    .m3-snackbar {
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      transition: transform 380ms var(--spring-snappy), opacity 220ms ease;
+      pointer-events: none;
+    }
+
+    .m3-snackbar.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* 10. Kanban Drag Highlight */
+    .kanban-col.drag-over {
+      outline: 2px dashed var(--md-sys-color-primary);
+      outline-offset: -4px;
+      background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 40%, var(--md-sys-color-surface-container));
+    }
+
+    /* 11. Full-Screen Frosted Focus Mode Overlay */
+    .focus-overlay {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface) 42%, transparent);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      transition: opacity 320ms var(--ease-standard);
+    }
+
+    .focus-glass-card {
+      background-color: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 72%, transparent);
+      backdrop-filter: blur(32px) saturate(150%);
+      -webkit-backdrop-filter: blur(32px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.14);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 320ms var(--spring-gentle) both; }
+  </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden relative selection:bg-[var(--md-sys-color-primary-container)] selection:text-[var(--md-sys-color-on-primary-container)]">
+
+  <!-- ========================================================================
+       GEMINI-STYLE FLOATING AMBIENT BACKGROUND LAYER (Fixed behind all UI)
+       ======================================================================== -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <div class="ambient-orb ambient-orb-4"></div>
+  </div>
+
+  <!-- ========================================================================
+       TOP APP BAR (Translucent Glass Layer)
+       ======================================================================== -->
+  <header class="m3-surface-topbar h-16 px-3 sm:px-5 flex items-center justify-between gap-2.5 sm:gap-3 shrink-0 z-30 relative">
+    <!-- Left: Mobile Menu + Brand Mark -->
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <button id="btn-mobile-menu"
+              aria-label="Open navigation drawer"
+              class="lg:hidden w-11 h-11 rounded-full flex items-center justify-center hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors">
+        <span class="material-symbols-rounded text-[24px]">menu</span>
+      </button>
+
+      <div class="flex items-center gap-2.5 select-none">
+        <div class="w-10 h-10 rounded-[14px] flex items-center justify-center shadow-sm transition-colors duration-300"
+             style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);">
+          <span class="material-symbols-rounded filled text-[22px]">task_alt</span>
+        </div>
+        <div class="hidden sm:flex flex-col">
+          <span class="font-display font-extrabold text-[1.1rem] leading-tight tracking-tight">Tasks Expressive</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider opacity-65 leading-none">Material 3 • Ambient</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Global Search Pill -->
+    <div class="flex-1 max-w-lg mx-1 sm:mx-3">
+      <div class="m3-surface-pill relative flex items-center w-full h-11 rounded-full px-4 transition-all duration-200 focus-within:ring-2 focus-within:ring-[var(--md-sys-color-primary)]">
+        <span class="material-symbols-rounded text-[20px] mr-2.5 opacity-70">search</span>
+        <input id="global-search"
+               type="text"
+               placeholder="Search tasks, notes, subtasks…"
+               class="w-full bg-transparent outline-none text-sm placeholder:text-[var(--md-sys-color-on-surface-variant)]"
+               autocomplete="off" />
+        <button id="btn-clear-search"
+                aria-label="Clear search"
+                class="hidden w-7 h-7 rounded-full items-center justify-center hover:bg-[var(--md-sys-color-surface-container-highest)]">
+          <span class="material-symbols-rounded text-[18px]">close</span>
+        </button>
+        <kbd id="search-kbd" class="hidden md:inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-md ml-2 opacity-60"
+             style="background-color: var(--md-sys-color-surface-container-lowest); border: 1px solid var(--md-sys-color-outline-variant);">/</kbd>
+      </div>
+    </div>
+
+    <!-- Right: Ambient Toggle + 4-Seed Palette Picker + Light/Dark Toggle -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Subtle Ambient Glow & Translucency Toggle -->
+      <button id="btn-ambient-toggle"
+              aria-label="Toggle Gemini ambient background"
+              aria-pressed="true"
+              title="Toggle floating ambient glow & frosted glass"
+              class="ambient-toggle-btn active m3-surface-pill h-10 px-3 rounded-full flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+        <span id="ambient-toggle-icon" class="material-symbols-rounded filled text-[18px]">auto_awesome</span>
+        <span class="hidden md:inline">Ambient</span>
+      </button>
+
+      <!-- Curated 4-Seed Dynamic Color Swatches -->
+      <div class="m3-surface-pill flex items-center gap-1.5 px-2.5 h-10 rounded-full"
+           role="group" aria-label="Dynamic Color Palette">
+        <button class="palette-swatch active" data-seed="frost" title="Frost (Cool Slate-Blue)" style="background-color: #2D5DA1;" aria-label="Frost theme"></button>
+        <button class="palette-swatch" data-seed="sage" title="Sage (Earthy Eucalyptus)" style="background-color: #2D6A4F;" aria-label="Sage theme"></button>
+        <button class="palette-swatch" data-seed="terracotta" title="Terracotta (Warm Clay)" style="background-color: #9C4221;" aria-label="Terracotta theme"></button>
+        <button class="palette-swatch" data-seed="iris" title="Iris (Soft Violet)" style="background-color: #5256A9;" aria-label="Iris theme"></button>
+      </div>
+
+      <!-- Light / Dark Mode Toggle -->
+      <button id="btn-theme-mode"
+              aria-label="Toggle light and dark mode"
+              title="Switch Light / Dark mode"
+              class="m3-surface-pill w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+              style="color: var(--md-sys-color-on-surface);">
+        <span id="theme-mode-icon" class="material-symbols-rounded text-[21px]">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CANONICAL 3-PANE ADAPTIVE M3 WORKSPACE
+       ======================================================================== -->
+  <div class="flex flex-1 min-h-0 overflow-hidden relative z-10 px-2 sm:px-4 py-3 gap-3">
+
+    <!-- MOBILE DRAWER BACKDROP -->
+    <div id="mobile-drawer-backdrop"
+         class="fixed inset-0 bg-black/40 backdrop-blur-[3px] z-40 hidden lg:hidden transition-opacity"></div>
+
+    <!-- ======================================================================
+         PANE 1: LEFT NAVIGATION SIDEBAR (Translucent M3 Panel)
+         ====================================================================== -->
+    <aside id="sidebar-desktop"
+           class="m3-surface-sidebar fixed lg:static inset-y-0 left-0 z-50 lg:z-10 w-72 lg:w-64 shrink-0 flex flex-col justify-between p-3 lg:rounded-[28px] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out overflow-y-auto">
+      <div class="space-y-5">
+        <!-- Mobile Drawer Header -->
+        <div class="flex lg:hidden items-center justify-between px-2 pt-1 pb-2">
+          <span class="font-display font-bold text-lg">Tasks Expressive</span>
+          <button id="btn-close-mobile-menu" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--md-sys-color-surface-container-high)]">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+
+        <!-- Smart Views: All Tasks, Today, Starred, Completed -->
+        <nav aria-label="Smart views" class="space-y-1">
+          <div class="px-3.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider opacity-60">Smart views</div>
+          <div id="smart-views-nav" class="space-y-1"></div>
+        </nav>
+
+        <div class="mx-3 h-px" style="background-color: var(--md-sys-color-outline-variant); opacity: 0.45;"></div>
+
+        <!-- Custom Lists with Color Dots & + New List -->
+        <nav aria-label="Custom lists" class="space-y-1">
+          <div class="px-3.5 pb-1.5 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider opacity-60">My lists</span>
+            <button id="btn-create-list-sidebar"
+                    class="text-xs font-semibold flex items-center gap-0.5 px-2.5 py-1 rounded-full hover:bg-[var(--md-sys-color-primary-container)] transition-colors cursor-pointer"
+                    style="color: var(--md-sys-color-primary);">
+              <span class="material-symbols-rounded text-[15px]">add</span>
+              New List
+            </button>
+          </div>
+          <div id="custom-lists-nav" class="space-y-1"></div>
+        </nav>
+      </div>
+
+      <!-- Focus Mode Quick Launch + Shortcuts Card -->
+      <div class="mt-6 space-y-2.5">
+        <button id="btn-sidebar-focus"
+                class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl text-xs font-semibold transition-all hover:brightness-105 active:scale-95 cursor-pointer"
+                style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+          <span class="material-symbols-rounded filled text-[18px]">self_improvement</span>
+          <span>Enter Focus Mode</span>
+        </button>
+
+        <div class="p-3 rounded-[20px] text-[11px] space-y-1 hidden lg:block"
+             style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 55%, transparent); color: var(--md-sys-color-on-surface-variant);">
+          <div class="flex justify-between"><span>Quick add</span><kbd class="px-1.5 py-0.5 rounded bg-[var(--md-sys-color-surface-container-lowest)] font-mono text-[10px]">N</kbd></div>
+          <div class="flex justify-between"><span>Search</span><kbd class="px-1.5 py-0.5 rounded bg-[var(--md-sys-color-surface-container-lowest)] font-mono text-[10px]">/</kbd></div>
+          <div class="flex justify-between"><span>Close / Esc</span><kbd class="px-1.5 py-0.5 rounded bg-[var(--md-sys-color-surface-container-lowest)] font-mono text-[10px]">Esc</kbd></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         PANE 2: CENTER WORKSPACE (Translucent M3 Canvas)
+         ====================================================================== -->
+    <main class="m3-surface-canvas flex-1 min-w-0 flex flex-col rounded-[28px] overflow-hidden">
+      <div id="main-scroll-area" class="flex-1 overflow-y-auto px-4 sm:px-7 py-5 sm:py-6 pb-28">
+        <div class="max-w-5xl mx-auto space-y-5">
+
+          <!-- EXPRESSIVE HERO HEADER -->
+          <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-3 flex-wrap">
+                <h1 id="hero-title" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Today</h1>
+                <!-- Animated Completion Progress Pill -->
+                <div class="inline-flex items-center gap-2 pl-2 pr-3.5 py-1 rounded-full text-xs font-semibold"
+                     style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+                  <svg class="w-5 h-5 -rotate-90" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="3"></circle>
+                    <circle id="hero-progress-ring" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3"
+                            stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55"
+                            style="transition: stroke-dashoffset 500ms var(--spring-gentle);"></circle>
+                  </svg>
+                  <span id="hero-progress-text">0 of 0 done</span>
+                </div>
+              </div>
+              <p id="hero-subtitle" class="text-sm" style="color: var(--md-sys-color-on-surface-variant);"></p>
+            </div>
+
+            <!-- Segmented Pill Switcher: List View vs. Board View -->
+            <div class="m3-segmented m3-surface-pill self-start md:self-auto" role="tablist" aria-label="View mode">
+              <button id="btn-view-list" class="m3-segmented-btn active" role="tab" aria-selected="true">
+                <span class="material-symbols-rounded text-[18px]">view_agenda</span>
+                <span>List View</span>
+              </button>
+              <button id="btn-view-board" class="m3-segmented-btn" role="tab" aria-selected="false">
+                <span class="material-symbols-rounded text-[18px]">view_kanban</span>
+                <span>Board View</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- QUICK-ADD TASK BAR -->
+          <section class="m3-surface-card rounded-[24px] p-3.5 sm:p-4 transition-all duration-200 focus-within:ring-2 focus-within:ring-[var(--md-sys-color-primary)]">
+            <form id="quick-add-form" class="space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                     style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+                  <span class="material-symbols-rounded text-[20px]">add</span>
+                </div>
+                <input id="quick-add-input"
+                       type="text"
+                       placeholder="Add a task and press Enter… (shortcut: N)"
+                       class="flex-1 bg-transparent outline-none text-[0.95rem] font-medium placeholder:font-normal placeholder:text-[var(--md-sys-color-on-surface-variant)]"
+                       autocomplete="off" />
+                <button type="submit"
+                        class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 hover:brightness-105 active:scale-95 shrink-0 cursor-pointer"
+                        style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);">
+                  Add
+                </button>
+              </div>
+
+              <!-- Quick-Add Controls: Date, Star, List -->
+              <div class="flex items-center gap-2 flex-wrap pl-11">
+                <button type="button" id="qa-chip-today" class="m3-chip !py-1 !px-3 !text-xs">
+                  <span class="material-symbols-rounded text-[15px]">today</span>
+                  <span>Today</span>
+                </button>
+                <button type="button" id="qa-chip-tomorrow" class="m3-chip !py-1 !px-3 !text-xs">
+                  <span class="material-symbols-rounded text-[15px]">event</span>
+                  <span>Tomorrow</span>
+                </button>
+                <label class="m3-chip !py-1 !px-3 !text-xs relative overflow-hidden">
+                  <span class="material-symbols-rounded text-[15px]">calendar_month</span>
+                  <span id="qa-custom-date-label">Pick date</span>
+                  <input id="qa-date-input" type="date" class="absolute inset-0 opacity-0 cursor-pointer" aria-label="Pick custom due date" />
+                </label>
+                <button type="button" id="qa-chip-star" class="m3-chip !py-1 !px-3 !text-xs">
+                  <span class="material-symbols-rounded text-[15px]">star</span>
+                  <span>Star</span>
+                </button>
+
+                <!-- List Picker -->
+                <div class="relative inline-flex items-center">
+                  <span class="material-symbols-rounded text-[15px] absolute left-2.5 pointer-events-none opacity-75">folder</span>
+                  <select id="qa-list-select"
+                          aria-label="Select list for new task"
+                          class="appearance-none pl-7 pr-7 py-1 rounded-full text-xs font-medium cursor-pointer outline-none border transition-colors"
+                          style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 75%, transparent); border-color: var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface);">
+                  </select>
+                  <span class="material-symbols-rounded text-[16px] absolute right-1.5 pointer-events-none opacity-70">expand_more</span>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- TASK CONTENT STAGE (List View OR Board View) -->
+          <section id="tasks-stage" class="space-y-5"></section>
+
+          <!-- COLLAPSIBLE COMPLETED SECTION (List View) -->
+          <section id="completed-section" class="m3-surface-group hidden rounded-[24px] p-4">
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-toggle-completed"
+                      class="flex items-center gap-2 font-display font-bold text-sm cursor-pointer py-1 px-2 -ml-2 rounded-full hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors">
+                <span id="completed-chevron" class="material-symbols-rounded text-[20px] transition-transform duration-300">expand_more</span>
+                <span>Completed</span>
+                <span id="completed-count-badge" class="px-2 py-0.5 rounded-full text-xs font-semibold"
+                      style="background-color: var(--md-sys-color-surface-container-highest);">0</span>
+              </button>
+              <button id="btn-clear-completed"
+                      class="text-xs font-semibold px-3 py-1.5 rounded-full transition-colors hover:bg-[var(--md-sys-color-error-container)] hover:text-[var(--md-sys-color-on-error-container)] cursor-pointer"
+                      style="color: var(--md-sys-color-on-surface-variant);">
+                Clear completed
+              </button>
+            </div>
+            <div id="completed-tasks-list" class="mt-3 space-y-2"></div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         PANE 3: RIGHT-HAND DETAIL INSPECTOR (Translucent M3 Sheet)
+         ====================================================================== -->
+    <div id="inspector-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-[3px] z-40 hidden xl:hidden"></div>
+
+    <aside id="inspector-panel"
+           aria-label="Task details inspector"
+           class="m3-surface-inspector fixed xl:static right-0 inset-y-0 xl:inset-auto z-50 xl:z-20 w-full max-w-md xl:w-[390px] shrink-0 hidden flex-col rounded-l-[28px] xl:rounded-[28px] overflow-hidden shadow-2xl xl:shadow-none animate-in">
+
+      <!-- Inspector Top Header -->
+      <div class="px-5 py-4 flex items-center justify-between border-b shrink-0"
+           style="border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);">
+        <div class="flex items-center gap-2.5">
+          <button id="insp-checkbox" class="m3-checkbox" aria-label="Toggle task complete">
+            <span class="material-symbols-rounded check-icon">check</span>
+          </button>
+          <span class="text-xs font-semibold uppercase tracking-wider opacity-65">Task Details</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="insp-focus-btn"
+                  title="Focus on this task"
+                  aria-label="Focus on this task"
+                  class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--md-sys-color-tertiary-container)] transition-colors cursor-pointer">
+            <span class="material-symbols-rounded text-[21px]">self_improvement</span>
+          </button>
+          <button id="insp-star-btn"
+                  aria-label="Toggle star"
+                  class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--md-sys-color-surface-container-high)] transition-transform active:scale-90 cursor-pointer">
+            <span id="insp-star-icon" class="material-symbols-rounded text-[22px]">star</span>
+          </button>
+          <button id="btn-close-inspector"
+                  aria-label="Close inspector"
+                  class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors cursor-pointer">
+            <span class="material-symbols-rounded text-[22px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inspector Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Title -->
+        <div>
+          <label for="insp-title" class="sr-only">Task title</label>
+          <input id="insp-title"
+                 type="text"
+                 class="w-full font-display font-bold text-xl bg-transparent outline-none pb-1 border-b-2 border-transparent focus:border-[var(--md-sys-color-primary)] transition-colors"
+                 placeholder="Task title" />
+        </div>
+
+        <!-- Notes -->
+        <div class="rounded-[20px] p-3.5" style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 72%, transparent);">
+          <div class="flex items-center gap-1.5 text-xs font-semibold opacity-70 mb-1.5">
+            <span class="material-symbols-rounded text-[16px]">notes</span>
+            <span>Notes</span>
+          </div>
+          <textarea id="insp-notes"
+                    rows="3"
+                    placeholder="Add details, links, or context…"
+                    class="w-full bg-transparent outline-none text-sm resize-none leading-relaxed placeholder:text-[var(--md-sys-color-on-surface-variant)]"></textarea>
+        </div>
+
+        <!-- Due Date -->
+        <div class="rounded-[20px] p-3.5 space-y-3" style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 72%, transparent);">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-semibold opacity-70">
+              <span class="material-symbols-rounded text-[16px]">schedule</span>
+              <span>Due Date</span>
+            </div>
+            <button id="insp-clear-date" class="text-xs font-semibold hover:underline cursor-pointer" style="color: var(--md-sys-color-primary);">Clear</button>
+          </div>
+
+          <input id="insp-date" type="date"
+                 class="w-full px-3 py-2 rounded-xl text-xs font-medium outline-none border"
+                 style="background-color: var(--md-sys-color-surface-container-lowest); border-color: var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface);" />
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-preset="today" class="insp-date-preset m3-chip !py-1 !px-2.5 !text-xs">Today</button>
+            <button type="button" data-preset="tomorrow" class="insp-date-preset m3-chip !py-1 !px-2.5 !text-xs">Tomorrow</button>
+            <button type="button" data-preset="nextweek" class="insp-date-preset m3-chip !py-1 !px-2.5 !text-xs">Next week</button>
+          </div>
+        </div>
+
+        <!-- List Assignment -->
+        <div class="rounded-[20px] p-3.5 space-y-2" style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 72%, transparent);">
+          <label for="insp-list-select" class="flex items-center gap-1.5 text-xs font-semibold opacity-70">
+            <span class="material-symbols-rounded text-[16px]">folder_open</span>
+            <span>List</span>
+          </label>
+          <select id="insp-list-select"
+                  class="w-full px-3 py-2.5 rounded-xl text-sm font-medium outline-none border cursor-pointer"
+                  style="background-color: var(--md-sys-color-surface-container-lowest); border-color: var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface);">
+          </select>
+        </div>
+
+        <!-- Subtasks Manager -->
+        <div class="rounded-[20px] p-3.5 space-y-3" style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-low) 72%, transparent);">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-xs font-semibold opacity-70">
+              <span class="material-symbols-rounded text-[16px]">checklist</span>
+              <span>Subtasks</span>
+            </div>
+            <span id="insp-subtask-count" class="text-xs font-semibold opacity-70">0/0</span>
+          </div>
+
+          <div id="insp-subtasks-list" class="space-y-2"></div>
+
+          <form id="insp-add-subtask-form" class="flex items-center gap-2 pt-1">
+            <input id="insp-new-subtask"
+                   type="text"
+                   placeholder="Add a subtask…"
+                   class="flex-1 px-3 py-2 rounded-xl text-xs font-medium outline-none border"
+                   style="background-color: var(--md-sys-color-surface-container-lowest); border-color: var(--md-sys-color-outline-variant);"
+                   autocomplete="off" />
+            <button type="submit"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform active:scale-90 cursor-pointer"
+                    style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
+                    aria-label="Add subtask">
+              <span class="material-symbols-rounded text-[19px]">add</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Inspector Footer -->
+      <div class="px-5 py-3.5 border-t flex items-center justify-between shrink-0"
+           style="border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);">
+        <span id="insp-created-meta" class="text-[11px] opacity-60"></span>
+        <button id="insp-delete-btn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-all hover:brightness-95 active:scale-95 cursor-pointer"
+                style="background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container);">
+          <span class="material-symbols-rounded text-[16px]">delete</span>
+          <span>Delete</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       EXPRESSIVE FAB MENU (Bottom-Right)
+       ======================================================================== -->
+  <div id="fab-menu" class="fab-menu fixed bottom-6 right-6 z-30 flex flex-col items-end gap-3">
+    <div class="flex flex-col items-end gap-2.5">
+      <button id="fab-action-focus"
+              class="fab-action-item flex items-center gap-2.5 pl-4 pr-3.5 py-2.5 rounded-full shadow-lg text-sm font-semibold cursor-pointer"
+              style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+        <span>Focus Mode</span>
+        <span class="material-symbols-rounded text-[20px]">self_improvement</span>
+      </button>
+
+      <button id="fab-action-task"
+              class="fab-action-item flex items-center gap-2.5 pl-4 pr-3.5 py-2.5 rounded-full shadow-lg text-sm font-semibold cursor-pointer"
+              style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+        <span>New Task</span>
+        <span class="material-symbols-rounded text-[20px]">add_task</span>
+      </button>
+    </div>
+
+    <button id="fab-main-btn" class="fab-main" aria-label="Quick actions menu" aria-expanded="false">
+      <span class="material-symbols-rounded fab-icon text-[28px]">add</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       FULL-SCREEN FROSTED FOCUS MODE OVERLAY (Pomodoro + Ambient Glow)
+       ======================================================================== -->
+  <div id="focus-overlay"
+       class="focus-overlay fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div class="focus-glass-card w-full max-w-lg rounded-[36px] p-7 sm:p-9 text-center space-y-7 relative animate-in">
+      <!-- Top Bar Inside Focus Card -->
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold"
+             style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+          <span class="material-symbols-rounded filled text-[16px]">self_improvement</span>
+          <span>Focus Mode</span>
+        </div>
+        <button id="btn-close-focus"
+                aria-label="Exit Focus Mode"
+                class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors cursor-pointer">
+          <span class="material-symbols-rounded text-[22px]">close</span>
+        </button>
+      </div>
+
+      <!-- Focused Task Title & List Pill -->
+      <div class="space-y-2">
+        <div id="focus-task-list-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
+             style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
+          <span class="w-2 h-2 rounded-full" id="focus-task-dot"></span>
+          <span id="focus-task-list-name">Work</span>
+        </div>
+        <h2 id="focus-task-title" class="font-display font-extrabold text-2xl sm:text-3xl leading-snug tracking-tight">
+          No active tasks left!
+        </h2>
+        <p id="focus-task-notes" class="text-sm opacity-75 line-clamp-2 max-w-md mx-auto"></p>
+      </div>
+
+      <!-- 25-Minute Pomodoro Circular Timer -->
+      <div class="relative w-52 h-52 mx-auto flex items-center justify-center">
+        <svg class="w-full h-full -rotate-90" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="80" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="8"></circle>
+          <circle id="focus-timer-ring" cx="90" cy="90" r="80" fill="none"
+                  stroke="var(--md-sys-color-primary)" stroke-width="8" stroke-linecap="round"
+                  stroke-dasharray="502.65" stroke-dashoffset="0"
+                  style="transition: stroke-dashoffset 400ms linear;"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="focus-timer-display" class="font-display font-extrabold text-5xl tracking-tight tabular-nums">25:00</span>
+          <span id="focus-timer-status" class="text-xs font-semibold uppercase tracking-widest opacity-60 mt-1">Ready</span>
+        </div>
+      </div>
+
+      <!-- Timer Controls: Start/Pause + Reset -->
+      <div class="flex items-center justify-center gap-3">
+        <button id="btn-focus-toggle"
+                class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold shadow-md transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer"
+                style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);">
+          <span id="focus-toggle-icon" class="material-symbols-rounded filled text-[20px]">play_arrow</span>
+          <span id="focus-toggle-text">Start</span>
+        </button>
+
+        <button id="btn-focus-reset"
+                class="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full text-sm font-semibold transition-transform active:scale-95 cursor-pointer"
+                style="background-color: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface);">
+          <span class="material-symbols-rounded text-[19px]">restart_alt</span>
+          <span>Reset</span>
+        </button>
+      </div>
+
+      <!-- Complete Focused Task Button -->
+      <div class="pt-2 border-t flex items-center justify-between gap-2"
+           style="border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);">
+        <button id="btn-focus-next"
+                class="text-xs font-semibold px-3.5 py-2 rounded-full hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors cursor-pointer">
+          Skip / Next task
+        </button>
+        <button id="btn-focus-complete"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer"
+                style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+          <span class="material-symbols-rounded filled text-[18px]">check_circle</span>
+          <span>Mark Complete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CREATE NEW LIST MODAL DIALOG
+       ======================================================================== -->
+  <div id="create-list-modal"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-[4px]">
+    <div class="m3-surface-inspector w-full max-w-sm rounded-[28px] p-6 space-y-5 shadow-2xl animate-in">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center"
+             style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+          <span class="material-symbols-rounded text-[22px]">format_list_bulleted_add</span>
+        </div>
+        <div>
+          <h2 class="font-display font-bold text-lg leading-tight">Create new list</h2>
+          <p class="text-xs opacity-70">Pick a name and accent dot color</p>
+        </div>
+      </div>
+
+      <form id="create-list-form" class="space-y-4">
+        <div>
+          <label for="new-list-name" class="block text-xs font-semibold mb-1.5 opacity-80">List name</label>
+          <input id="new-list-name"
+                 type="text"
+                 required
+                 maxlength="32"
+                 placeholder="e.g., Reading List, Travel"
+                 class="w-full px-4 py-3 rounded-2xl text-sm font-medium outline-none border-2 border-transparent focus:border-[var(--md-sys-color-primary)]"
+                 style="background-color: var(--md-sys-color-surface-container-low);" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold mb-2 opacity-80">List color</span>
+          <div id="new-list-color-picker" class="flex items-center gap-2.5 flex-wrap"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-list-modal"
+                  class="px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+                  class="px-5 py-2.5 rounded-full text-sm font-semibold transition-transform active:scale-95 cursor-pointer"
+                  style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);">
+            Create list
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       M3 SNACKBAR WITH UNDO
+       ======================================================================== -->
+  <div id="m3-snackbar"
+       role="status"
+       aria-live="polite"
+       class="m3-snackbar fixed bottom-6 left-1/2 z-[60] flex items-center justify-between gap-4 min-w-[280px] max-w-[92vw] px-5 py-3.5 rounded-[16px] shadow-xl"
+       style="background-color: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface);">
+    <span id="snackbar-message" class="text-sm font-medium">Task deleted</span>
+    <button id="snackbar-undo-btn"
+            class="hidden text-sm font-bold tracking-wide px-2 py-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+            style="color: var(--md-sys-color-inverse-primary);">
+      Undo
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC (State, Persistence, Views, Focus Mode, Drag & Drop)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. DATE UTILITIES
+         ---------------------------------------------------------------------- */
+      function formatDateISO(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      const TODAY_ISO = formatDateISO(0);
+      const TOMORROW_ISO = formatDateISO(1);
+      const YESTERDAY_ISO = formatDateISO(-1);
+
+      function isOverdue(dateStr) {
+        return Boolean(dateStr && dateStr < TODAY_ISO);
+      }
+
+      function formatHumanDate(dateStr) {
+        if (!dateStr) return '';
+        if (dateStr === TODAY_ISO) return 'Today';
+        if (dateStr === TOMORROW_ISO) return 'Tomorrow';
+        if (dateStr === YESTERDAY_ISO) return 'Yesterday';
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      }
+
+      function generateId(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ----------------------------------------------------------------------
+         2. STORAGE & SEED DATA
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = 'tasks_expressive_ambient_v2';
+      const PREFS_KEY = 'tasks_expressive_prefs_v2';
+
+      const LIST_DOT_COLORS = [
+        '#3B82F6', '#10B981', '#F59E0B', '#EC4899',
+        '#8B5CF6', '#EF4444', '#06B6D4', '#84CC16'
+      ];
+
+      function createSeedData() {
+        return {
+          lists: [
+            { id: 'list_personal', name: 'Personal', color: '#10B981' },
+            { id: 'list_work', name: 'Work', color: '#3B82F6' },
+            { id: 'list_projects', name: 'Projects', color: '#8B5CF6' },
+            { id: 'list_errands', name: 'Errands', color: '#F59E0B' }
+          ],
+          tasks: [
+            {
+              id: 't_1',
+              title: 'Finalize Q4 product roadmap & milestone deck',
+              notes: 'Align design & engineering milestones before Thursday sync. Include updated Material 3 Expressive prototypes.',
+              listId: 'list_work',
+              dueDate: TODAY_ISO,
+              starred: true,
+              completed: false,
+              createdAt: Date.now() - 86400000 * 2,
+              subtasks: [
+                { id: 'st_1', title: 'Audit mobile responsiveness metrics', completed: true },
+                { id: 'st_2', title: 'Draft executive summary slide', completed: true },
+                { id: 'st_3', title: 'Share preview link with stakeholders', completed: false }
+              ]
+            },
+            {
+              id: 't_2',
+              title: 'Book autumn train tickets & boutique hotel',
+              notes: 'Check off-peak fares and window seat availability.',
+              listId: 'list_personal',
+              dueDate: TODAY_ISO,
+              starred: false,
+              completed: false,
+              createdAt: Date.now() - 86400000 * 3,
+              subtasks: [
+                { id: 'st_4', title: 'Compare morning departure times', completed: true },
+                { id: 'st_5', title: 'Confirm late check-in with hotel', completed: false }
+              ]
+            },
+            {
+              id: 't_3',
+              title: 'Ship dark-mode contrast fixes for ambient cards',
+              notes: 'Verify WCAG AA contrast ratios across Frost, Sage, Terracotta, and Iris palettes.',
+              listId: 'list_projects',
+              dueDate: YESTERDAY_ISO,
+              starred: true,
+              completed: false,
+              createdAt: Date.now() - 86400000 * 4,
+              subtasks: []
+            },
+            {
+              id: 't_4',
+              title: 'Pick up sourdough, espresso beans & oat milk',
+              notes: 'Stop by the roastery before 5 PM.',
+              listId: 'list_errands',
+              dueDate: TOMORROW_ISO,
+              starred: false,
+              completed: false,
+              createdAt: Date.now() - 86400000,
+              subtasks: [
+                { id: 'st_6', title: 'Ethiopian light roast (whole bean)', completed: false },
+                { id: 'st_7', title: 'Country sourdough loaf', completed: false }
+              ]
+            },
+            {
+              id: 't_5',
+              title: 'Refactor localStorage persistence & undo history',
+              notes: 'Ensure deleted tasks restore with all subtasks intact.',
+              listId: 'list_projects',
+              dueDate: formatDateISO(3),
+              starred: true,
+              completed: false,
+              createdAt: Date.now() - 86400000 * 2,
+              subtasks: []
+            },
+            {
+              id: 't_6',
+              title: 'Schedule annual dental check-up',
+              notes: 'Prefer an early morning slot.',
+              listId: 'list_personal',
+              dueDate: formatDateISO(5),
+              starred: false,
+              completed: false,
+              createdAt: Date.now() - 86400000 * 5,
+              subtasks: []
+            },
+            {
+              id: 't_7',
+              title: 'Send invoice for October design sprint',
+              notes: 'Sent via accounting portal.',
+              listId: 'list_work',
+              dueDate: TODAY_ISO,
+              starred: false,
+              completed: true,
+              createdAt: Date.now() - 86400000 * 6,
+              subtasks: []
+            },
+            {
+              id: 't_8',
+              title: 'Drop off dry cleaning & parcel returns',
+              notes: 'Receipt saved in email.',
+              listId: 'list_errands',
+              dueDate: YESTERDAY_ISO,
+              starred: false,
+              completed: true,
+              createdAt: Date.now() - 86400000 * 7,
+              subtasks: []
+            }
+          ]
+        };
+      }
+
+      /* ----------------------------------------------------------------------
+         3. APPLICATION STATE
+         ---------------------------------------------------------------------- */
+      let data = loadData();
+      let prefs = loadPrefs();
+
+      const uiState = {
+        activeNav: 'today', // 'all' | 'today' | 'starred' | 'completed' | listId
+        viewMode: 'list',   // 'list' | 'board'
+        searchQuery: '',
+        selectedTaskId: null,
+        completedExpanded: false,
+        quickAdd: {
+          dueDate: TODAY_ISO,
+          starred: false,
+          listId: data.lists[0]?.id || 'list_personal'
+        },
+        selectedNewListColor: LIST_DOT_COLORS[0],
+        undoSnapshot: null,
+        snackbarTimer: null,
+        // Focus Mode Pomodoro State
+        focusOpen: false,
+        focusTaskId: null,
+        focusDurationSec: 25 * 60,
+        focusSecondsLeft: 25 * 60,
+        focusRunning: false,
+        focusInterval: null
+      };
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.lists) && Array.isArray(parsed.tasks)) return parsed;
+          }
+        } catch (err) {
+          console.warn('Failed to parse saved tasks; using seed data.', err);
+        }
+        return createSeedData();
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {
+          console.warn('Could not persist tasks to localStorage.', err);
+        }
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(PREFS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              theme: parsed.theme || 'frost',
+              mode: parsed.mode || 'light',
+              ambient: typeof parsed.ambient === 'boolean' ? parsed.ambient : true
+            };
+          }
+        } catch (err) { /* ignore */ }
+        return { theme: 'frost', mode: 'light', ambient: true };
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+        } catch (err) { /* ignore */ }
+      }
+
+      /* ----------------------------------------------------------------------
+         4. THEME, MODE & AMBIENT ENGINE
+         ---------------------------------------------------------------------- */
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', prefs.theme);
+        document.documentElement.setAttribute('data-mode', prefs.mode);
+        document.documentElement.setAttribute('data-ambient', prefs.ambient ? 'on' : 'off');
+
+        document.querySelectorAll('.palette-swatch').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.seed === prefs.theme);
+        });
+
+        const modeIcon = document.getElementById('theme-mode-icon');
+        if (modeIcon) modeIcon.textContent = prefs.mode === 'dark' ? 'light_mode' : 'dark_mode';
+
+        const ambBtn = document.getElementById('btn-ambient-toggle');
+        const ambIcon = document.getElementById('ambient-toggle-icon');
+        if (ambBtn && ambIcon) {
+          ambBtn.classList.toggle('active', prefs.ambient);
+          ambBtn.setAttribute('aria-pressed', String(prefs.ambient));
+          ambIcon.classList.toggle('filled', prefs.ambient);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. FILTERING & COMPUTED VIEWS
+         ---------------------------------------------------------------------- */
+      function getTasksForNav(navId) {
+        return data.tasks.filter(t => {
+          if (navId === 'all') return true;
+          if (navId === 'today') return t.dueDate && t.dueDate <= TODAY_ISO;
+          if (navId === 'starred') return t.starred;
+          if (navId === 'completed') return t.completed;
+          return t.listId === navId;
+        });
+      }
+
+      function applySearch(tasks) {
+        const q = uiState.searchQuery.trim().toLowerCase();
+        if (!q) return tasks;
+        return tasks.filter(t => {
+          const inTitle = t.title.toLowerCase().includes(q);
+          const inNotes = (t.notes || '').toLowerCase().includes(q);
+          const inSubs = (t.subtasks || []).some(s => s.title.toLowerCase().includes(q));
+          return inTitle || inNotes || inSubs;
+        });
+      }
+
+      function getListById(listId) {
+        return data.lists.find(l => l.id === listId) || data.lists[0];
+      }
+
+      /* ----------------------------------------------------------------------
+         6. RENDERING
+         ---------------------------------------------------------------------- */
+      function renderAll() {
+        renderSidebar();
+        renderHeroHeader();
+        renderQuickAddControls();
+        renderTasksStage();
+        renderInspector();
+        if (uiState.focusOpen) renderFocusOverlay();
+      }
+
+      function renderSidebar() {
+        const smartViews = [
+          { id: 'all', label: 'All Tasks', icon: 'inbox' },
+          { id: 'today', label: 'Today', icon: 'wb_sunny' },
+          { id: 'starred', label: 'Starred', icon: 'star' },
+          { id: 'completed', label: 'Completed', icon: 'check_circle' }
+        ];
+
+        const smartNavEl = document.getElementById('smart-views-nav');
+        smartNavEl.innerHTML = smartViews.map(v => {
+          const tasksInView = getTasksForNav(v.id);
+          const count = v.id === 'completed'
+            ? tasksInView.length
+            : tasksInView.filter(t => !t.completed).length;
+          const isActive = uiState.activeNav === v.id;
+
+          return `
+            <button class="nav-item ${isActive ? 'active' : ''}" data-nav="${v.id}">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-rounded text-[20px] ${isActive ? 'filled' : ''}">${v.icon}</span>
+                <span class="truncate">${v.label}</span>
+              </span>
+              ${count > 0 ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background-color: ${isActive ? 'var(--md-sys-color-primary)' : 'color-mix(in srgb, var(--md-sys-color-surface-container-highest) 80%, transparent)'}; color: ${isActive ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface-variant)'};">${count}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        const customNavEl = document.getElementById('custom-lists-nav');
+        customNavEl.innerHTML = data.lists.map(list => {
+          const activeCount = data.tasks.filter(t => t.listId === list.id && !t.completed).length;
+          const isActive = uiState.activeNav === list.id;
+
+          return `
+            <button class="nav-item ${isActive ? 'active' : ''}" data-nav="${list.id}">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="w-3 h-3 rounded-full shrink-0 shadow-sm" style="background-color: ${list.color || '#3B82F6'};"></span>
+                <span class="truncate">${escapeHtml(list.name)}</span>
+              </span>
+              ${activeCount > 0 ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background-color: ${isActive ? 'var(--md-sys-color-primary)' : 'color-mix(in srgb, var(--md-sys-color-surface-container-highest) 80%, transparent)'}; color: ${isActive ? 'var(--md-sys-color-on-primary)' : 'var(--md-sys-color-on-surface-variant)'};">${activeCount}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            uiState.activeNav = btn.dataset.nav;
+            if (data.lists.some(l => l.id === uiState.activeNav)) {
+              uiState.quickAdd.listId = uiState.activeNav;
+            }
+            uiState.quickAdd.dueDate = uiState.activeNav === 'today' ? TODAY_ISO : '';
+            closeMobileDrawer();
+            renderAll();
+          });
+        });
+      }
+
+      function renderHeroHeader() {
+        const titleEl = document.getElementById('hero-title');
+        const subtitleEl = document.getElementById('hero-subtitle');
+        const progressTextEl = document.getElementById('hero-progress-text');
+        const ringEl = document.getElementById('hero-progress-ring');
+
+        const todayFormatted = new Date().toLocaleDateString(undefined, {
+          weekday: 'long', month: 'long', day: 'numeric'
+        });
+
+        let title = 'Today';
+        let subtitle = todayFormatted;
+
+        if (uiState.viewMode === 'board') {
+          title = 'Board View';
+          subtitle = `Kanban across ${data.lists.length} lists • Drag cards between columns`;
+        } else if (uiState.activeNav === 'today') {
+          title = 'Today';
+          subtitle = `${todayFormatted} • Focus on what matters most`;
+        } else if (uiState.activeNav === 'all') {
+          title = 'All Tasks';
+          subtitle = 'Every task across your workspace';
+        } else if (uiState.activeNav === 'starred') {
+          title = 'Starred';
+          subtitle = 'High-priority items you have flagged';
+        } else if (uiState.activeNav === 'completed') {
+          title = 'Completed';
+          subtitle = 'Finished tasks — great momentum';
+        } else {
+          const list = getListById(uiState.activeNav);
+          title = list ? list.name : 'Tasks';
+          subtitle = `Custom list • ${todayFormatted}`;
+        }
+
+        titleEl.textContent = title;
+        subtitleEl.textContent = subtitle;
+
+        const scopeTasks = uiState.viewMode === 'board' ? data.tasks : getTasksForNav(uiState.activeNav);
+        const total = scopeTasks.length;
+        const done = scopeTasks.filter(t => t.completed).length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        progressTextEl.textContent = `${done} of ${total} done`;
+        ringEl.style.strokeDashoffset = 56.55 - (56.55 * pct) / 100;
+
+        const btnList = document.getElementById('btn-view-list');
+        const btnBoard = document.getElementById('btn-view-board');
+        btnList.classList.toggle('active', uiState.viewMode === 'list');
+        btnList.setAttribute('aria-selected', String(uiState.viewMode === 'list'));
+        btnBoard.classList.toggle('active', uiState.viewMode === 'board');
+        btnBoard.setAttribute('aria-selected', String(uiState.viewMode === 'board'));
+      }
+
+      function renderQuickAddControls() {
+        const listSelect = document.getElementById('qa-list-select');
+        listSelect.innerHTML = data.lists.map(l =>
+          `<option value="${l.id}" ${l.id === uiState.quickAdd.listId ? 'selected' : ''}>${escapeHtml(l.name)}</option>`
+        ).join('');
+
+        const isToday = uiState.quickAdd.dueDate === TODAY_ISO;
+        const isTomorrow = uiState.quickAdd.dueDate === TOMORROW_ISO;
+        const isCustom = Boolean(uiState.quickAdd.dueDate && !isToday && !isTomorrow);
+
+        document.getElementById('qa-chip-today').classList.toggle('active', isToday);
+        document.getElementById('qa-chip-tomorrow').classList.toggle('active', isTomorrow);
+        document.getElementById('qa-chip-star').classList.toggle('active', uiState.quickAdd.starred);
+
+        const customLabel = document.getElementById('qa-custom-date-label');
+        const customChip = customLabel.closest('.m3-chip');
+        customChip.classList.toggle('active', isCustom);
+        customLabel.textContent = isCustom ? formatHumanDate(uiState.quickAdd.dueDate) : 'Pick date';
+      }
+
+      function renderTasksStage() {
+        const stageEl = document.getElementById('tasks-stage');
+        const completedSection = document.getElementById('completed-section');
+
+        if (uiState.viewMode === 'board') {
+          completedSection.classList.add('hidden');
+          renderBoardView(stageEl);
+          return;
+        }
+
+        // LIST VIEW
+        const navTasks = applySearch(getTasksForNav(uiState.activeNav));
+
+        // Special handling for the dedicated "Completed" smart view
+        if (uiState.activeNav === 'completed') {
+          completedSection.classList.add('hidden');
+          if (navTasks.length === 0) {
+            stageEl.innerHTML = renderEmptyState('No completed tasks yet', 'Check off a task to see it appear here.');
+          } else {
+            stageEl.innerHTML = `
+              <div class="m3-surface-group rounded-[28px] p-3.5 sm:p-4 space-y-2 animate-in">
+                ${navTasks.map(t => renderTaskCardHTML(t, true)).join('')}
+              </div>
+            `;
+            bindTaskCardEvents();
+          }
+          return;
+        }
+
+        const activeTasks = navTasks.filter(t => !t.completed);
+        const completedTasks = navTasks.filter(t => t.completed);
+        const showListBadge = ['all', 'today', 'starred'].includes(uiState.activeNav);
+
+        if (activeTasks.length === 0) {
+          stageEl.innerHTML = renderEmptyState(
+            'All caught up',
+            uiState.searchQuery ? 'No tasks match your search.' : 'Enjoy the calm—or press N to add a new task.'
+          );
+        } else {
+          const groups = [
+            { key: 'overdue', title: 'Overdue', icon: 'warning', accent: 'var(--md-sys-color-error)', items: [] },
+            { key: 'today', title: 'Today', icon: 'wb_sunny', accent: 'var(--md-sys-color-primary)', items: [] },
+            { key: 'upcoming', title: 'Upcoming', icon: 'event', accent: 'var(--md-sys-color-tertiary)', items: [] },
+            { key: 'anytime', title: 'Anytime', icon: 'inbox', accent: 'var(--md-sys-color-on-surface-variant)', items: [] }
+          ];
+
+          activeTasks.forEach(t => {
+            if (!t.dueDate) groups[3].items.push(t);
+            else if (t.dueDate < TODAY_ISO) groups[0].items.push(t);
+            else if (t.dueDate === TODAY_ISO) groups[1].items.push(t);
+            else groups[2].items.push(t);
+          });
+
+          const nonEmpty = groups.filter(g => g.items.length > 0);
+          stageEl.innerHTML = nonEmpty.map(group => `
+            <div class="m3-surface-group rounded-[28px] p-3.5 sm:p-4 space-y-2.5 animate-in">
+              <div class="flex items-center justify-between px-2 pb-0.5">
+                <div class="flex items-center gap-2 font-display font-bold text-sm" style="color: ${group.accent};">
+                  <span class="material-symbols-rounded text-[18px]">${group.icon}</span>
+                  <span>${group.title}</span>
+                </div>
+                <span class="text-xs font-semibold opacity-60">${group.items.length}</span>
+              </div>
+              <div class="space-y-2">
+                ${group.items.map(t => renderTaskCardHTML(t, showListBadge)).join('')}
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Collapsible Completed Section
+        if (completedTasks.length > 0) {
+          completedSection.classList.remove('hidden');
+          document.getElementById('completed-count-badge').textContent = completedTasks.length;
+          const chevron = document.getElementById('completed-chevron');
+          const completedListEl = document.getElementById('completed-tasks-list');
+
+          chevron.style.transform = uiState.completedExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+          if (uiState.completedExpanded) {
+            completedListEl.classList.remove('hidden');
+            completedListEl.innerHTML = completedTasks.map(t => renderTaskCardHTML(t, showListBadge)).join('');
+          } else {
+            completedListEl.classList.add('hidden');
+            completedListEl.innerHTML = '';
+          }
+        } else {
+          completedSection.classList.add('hidden');
+        }
+
+        bindTaskCardEvents();
+      }
+
+      function renderEmptyState(heading, sub) {
+        return `
+          <div class="m3-surface-group rounded-[28px] py-14 px-6 text-center space-y-3 animate-in">
+            <div class="w-16 h-16 mx-auto rounded-[22px] flex items-center justify-center"
+                 style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+              <span class="material-symbols-rounded text-[34px] filled">verified</span>
+            </div>
+            <h3 class="font-display font-bold text-lg">${heading}</h3>
+            <p class="text-sm max-w-xs mx-auto" style="color: var(--md-sys-color-on-surface-variant);">${sub}</p>
+          </div>
+        `;
+      }
+
+      function renderTaskCardHTML(task, showListBadge = true, compact = false) {
+        const list = getListById(task.listId);
+        const isSelected = uiState.selectedTaskId === task.id;
+        const overdue = !task.completed && isOverdue(task.dueDate);
+        const isToday = !task.completed && task.dueDate === TODAY_ISO;
+        const subtasks = task.subtasks || [];
+        const doneSub = subtasks.filter(s => s.completed).length;
+
+        let dateChipStyle = `background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 85%, transparent); color: var(--md-sys-color-on-surface-variant);`;
+        if (overdue) {
+          dateChipStyle = `background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container);`;
+        } else if (isToday) {
+          dateChipStyle = `background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);`;
+        }
+
+        return `
+          <div class="task-card m3-surface-card ${isSelected ? 'selected' : ''} ${compact ? 'p-3' : 'p-3.5 sm:px-4'} flex items-start gap-3 cursor-pointer group"
+               data-task-id="${task.id}"
+               draggable="${compact ? 'true' : 'false'}">
+            <button type="button"
+                    class="m3-checkbox mt-0.5 ${task.completed ? 'checked' : ''}"
+                    data-action="toggle-complete"
+                    data-task-id="${task.id}"
+                    aria-label="Toggle task complete">
+              <span class="material-symbols-rounded check-icon">check</span>
+            </button>
+
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="text-[0.94rem] font-medium leading-snug break-words ${task.completed ? 'line-through opacity-55' : ''}">
+                ${escapeHtml(task.title)}
+              </div>
+
+              ${task.notes && !compact ? `
+                <p class="text-xs line-clamp-1 opacity-70" style="color: var(--md-sys-color-on-surface-variant);">
+                  ${escapeHtml(task.notes)}
+                </p>
+              ` : ''}
+
+              <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+                ${task.dueDate ? `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="${dateChipStyle}">
+                    <span class="material-symbols-rounded text-[13px]">${overdue ? 'error' : 'schedule'}</span>
+                    <span>${formatHumanDate(task.dueDate)}</span>
+                  </span>
+                ` : ''}
+
+                ${subtasks.length > 0 ? `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                        style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
+                    <span class="material-symbols-rounded text-[13px]">checklist</span>
+                    <span>${doneSub}/${subtasks.length}</span>
+                  </span>
+                ` : ''}
+
+                ${showListBadge && list ? `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium"
+                        style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-high) 80%, transparent); color: var(--md-sys-color-on-surface-variant);">
+                    <span class="w-2 h-2 rounded-full" style="background-color: ${list.color || '#3B82F6'};"></span>
+                    <span>${escapeHtml(list.name)}</span>
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <button type="button"
+                    class="w-9 h-9 -mr-1 -mt-1 rounded-full flex items-center justify-center shrink-0 transition-transform hover:scale-110 active:scale-90 cursor-pointer ${task.starred ? '' : 'opacity-40 group-hover:opacity-100'}"
+                    data-action="toggle-star"
+                    data-task-id="${task.id}"
+                    aria-label="${task.starred ? 'Remove star' : 'Star task'}"
+                    style="color: ${task.starred ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-on-surface-variant)'};">
+              <span class="material-symbols-rounded text-[21px] ${task.starred ? 'filled' : ''}">star</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderBoardView(stageEl) {
+        const filteredAll = applySearch(data.tasks);
+
+        stageEl.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
+            ${data.lists.map(list => {
+              const colTasks = filteredAll.filter(t => t.listId === list.id && !t.completed);
+              const doneCount = filteredAll.filter(t => t.listId === list.id && t.completed).length;
+
+              return `
+                <div class="kanban-col m3-surface-group rounded-[26px] p-3.5 space-y-3 transition-colors animate-in"
+                     data-col-list-id="${list.id}">
+                  <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${list.color || '#3B82F6'};"></span>
+                      <h3 class="font-display font-bold text-sm truncate">${escapeHtml(list.name)}</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full"
+                          style="background-color: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 80%, transparent);">
+                      ${colTasks.length}
+                    </span>
+                  </div>
+
+                  <div class="space-y-2 min-h-[70px]">
+                    ${colTasks.length > 0
+                      ? colTasks.map(t => renderTaskCardHTML(t, false, true)).join('')
+                      : `<div class="py-6 text-center text-xs opacity-55 rounded-2xl border border-dashed" style="border-color: var(--md-sys-color-outline-variant);">Drop a task here</div>`
+                    }
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1">
+                    <button type="button"
+                            class="btn-board-quick-add inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-full hover:bg-[var(--md-sys-color-surface-container-high)] transition-colors cursor-pointer"
+                            data-list-id="${list.id}"
+                            style="color: var(--md-sys-color-primary);">
+                      <span class="material-symbols-rounded text-[15px]">add</span>
+                      <span>Add</span>
+                    </button>
+                    ${doneCount > 0 ? `<span class="text-[11px] opacity-60">${doneCount} done</span>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        bindTaskCardEvents();
+        bindBoardDragAndDrop();
+
+        document.querySelectorAll('.btn-board-quick-add').forEach(btn => {
+          btn.addEventListener('click', () => {
+            uiState.quickAdd.listId = btn.dataset.listId;
+            renderQuickAddControls();
+            const input = document.getElementById('quick-add-input');
+            input.focus();
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+      }
+
+      function bindTaskCardEvents() {
+        document.querySelectorAll('.task-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            const actionBtn = e.target.closest('[data-action]');
+            const taskId = card.dataset.taskId;
+            if (actionBtn) {
+              e.stopPropagation();
+              if (actionBtn.dataset.action === 'toggle-complete') toggleTaskComplete(taskId);
+              if (actionBtn.dataset.action === 'toggle-star') toggleTaskStar(taskId);
+              return;
+            }
+            openInspector(taskId);
+          });
+        });
+      }
+
+      function bindBoardDragAndDrop() {
+        let draggedTaskId = null;
+
+        document.querySelectorAll('.kanban-col .task-card').forEach(card => {
+          card.addEventListener('dragstart', (e) => {
+            draggedTaskId = card.dataset.taskId;
+            e.dataTransfer.effectAllowed = 'move';
+            card.style.opacity = '0.5';
+          });
+          card.addEventListener('dragend', () => {
+            card.style.opacity = '1';
+            document.querySelectorAll('.kanban-col').forEach(c => c.classList.remove('drag-over'));
+          });
+        });
+
+        document.querySelectorAll('.kanban-col').forEach(col => {
+          col.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            col.classList.add('drag-over');
+          });
+          col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+          col.addEventListener('drop', (e) => {
+            e.preventDefault();
+            col.classList.remove('drag-over');
+            const targetListId = col.dataset.colListId;
+            if (draggedTaskId && targetListId) {
+              const task = data.tasks.find(t => t.id === draggedTaskId);
+              if (task && task.listId !== targetListId) {
+                task.listId = targetListId;
+                saveData();
+                renderAll();
+                showSnackbar(`Moved to ${getListById(targetListId).name}`, false);
+              }
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. RIGHT-HAND DETAIL INSPECTOR
+         ---------------------------------------------------------------------- */
+      function openInspector(taskId) {
+        uiState.selectedTaskId = taskId;
+        renderInspector();
+        document.querySelectorAll('.task-card').forEach(c => {
+          c.classList.toggle('selected', c.dataset.taskId === taskId);
+        });
+      }
+
+      function closeInspector() {
+        uiState.selectedTaskId = null;
+        const panel = document.getElementById('inspector-panel');
+        const backdrop = document.getElementById('inspector-backdrop');
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+        backdrop.classList.add('hidden');
+        document.querySelectorAll('.task-card.selected').forEach(c => c.classList.remove('selected'));
+      }
+
+      function renderInspector() {
+        const panel = document.getElementById('inspector-panel');
+        const backdrop = document.getElementById('inspector-backdrop');
+        const task = data.tasks.find(t => t.id === uiState.selectedTaskId);
+
+        if (!task) {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+          backdrop.classList.add('hidden');
+          return;
+        }
+
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+        backdrop.classList.remove('hidden');
+
+        document.getElementById('insp-checkbox').classList.toggle('checked', task.completed);
+
+        const starIcon = document.getElementById('insp-star-icon');
+        starIcon.classList.toggle('filled', task.starred);
+        starIcon.style.color = task.starred ? 'var(--md-sys-color-primary)' : 'var(--md-sys-color-on-surface-variant)';
+
+        const titleInput = document.getElementById('insp-title');
+        if (document.activeElement !== titleInput) titleInput.value = task.title;
+
+        const notesInput = document.getElementById('insp-notes');
+        if (document.activeElement !== notesInput) notesInput.value = task.notes || '';
+
+        document.getElementById('insp-date').value = task.dueDate || '';
+
+        const listSelect = document.getElementById('insp-list-select');
+        listSelect.innerHTML = data.lists.map(l =>
+          `<option value="${l.id}" ${l.id === task.listId ? 'selected' : ''}>${escapeHtml(l.name)}</option>`
+        ).join('');
+
+        const created = task.createdAt
+          ? new Date(task.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+          : 'Recently';
+        document.getElementById('insp-created-meta').textContent = `Created ${created}`;
+
+        const subtasks = task.subtasks || [];
+        const doneCount = subtasks.filter(s => s.completed).length;
+        document.getElementById('insp-subtask-count').textContent = `${doneCount}/${subtasks.length}`;
+
+        const subListEl = document.getElementById('insp-subtasks-list');
+        if (subtasks.length === 0) {
+          subListEl.innerHTML = `<p class="text-xs opacity-55 py-1">Break this task into smaller steps.</p>`;
+        } else {
+          subListEl.innerHTML = subtasks.map(st => `
+            <div class="flex items-center gap-2.5 group py-1">
+              <button type="button"
+                      class="m3-checkbox !w-5 !h-5 !rounded-[6px] ${st.completed ? 'checked' : ''}"
+                      data-subtask-toggle="${st.id}"
+                      aria-label="Toggle subtask">
+                <span class="material-symbols-rounded check-icon !text-[14px]">check</span>
+              </button>
+              <span class="flex-1 text-xs font-medium break-words ${st.completed ? 'line-through opacity-55' : ''}">
+                ${escapeHtml(st.title)}
+              </span>
+              <button type="button"
+                      class="w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-[var(--md-sys-color-error-container)] hover:text-[var(--md-sys-color-on-error-container)] transition-all cursor-pointer"
+                      data-subtask-delete="${st.id}"
+                      aria-label="Delete subtask">
+                <span class="material-symbols-rounded text-[16px]">close</span>
+              </button>
+            </div>
+          `).join('');
+
+          subListEl.querySelectorAll('[data-subtask-toggle]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const sub = task.subtasks.find(s => s.id === btn.dataset.subtaskToggle);
+              if (sub) {
+                sub.completed = !sub.completed;
+                saveData();
+                renderAll();
+              }
+            });
+          });
+
+          subListEl.querySelectorAll('[data-subtask-delete]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              task.subtasks = task.subtasks.filter(s => s.id !== btn.dataset.subtaskDelete);
+              saveData();
+              renderAll();
+            });
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         8. FOCUS MODE FULL-SCREEN FROSTED POMODORO OVERLAY
+         ---------------------------------------------------------------------- */
+      function getNextActiveTask(excludeId = null) {
+        const active = data.tasks.filter(t => !t.completed);
+        if (active.length === 0) return null;
+        if (excludeId && active.length > 1) {
+          const idx = active.findIndex(t => t.id === excludeId);
+          return active[(idx + 1) % active.length];
+        }
+        return active[0];
+      }
+
+      function openFocusMode(specificTaskId = null) {
+        uiState.focusOpen = true;
+        if (specificTaskId) {
+          uiState.focusTaskId = specificTaskId;
+        } else if (uiState.selectedTaskId && !data.tasks.find(t => t.id === uiState.selectedTaskId)?.completed) {
+          uiState.focusTaskId = uiState.selectedTaskId;
+        } else {
+          uiState.focusTaskId = getNextActiveTask()?.id || null;
+        }
+
+        const overlay = document.getElementById('focus-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        renderFocusOverlay();
+      }
+
+      function closeFocusMode() {
+        uiState.focusOpen = false;
+        pauseFocusTimer();
+        const overlay = document.getElementById('focus-overlay');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+
+      function renderFocusOverlay() {
+        let task = data.tasks.find(t => t.id === uiState.focusTaskId && !t.completed);
+        if (!task) {
+          task = getNextActiveTask();
+          uiState.focusTaskId = task ? task.id : null;
+        }
+
+        const titleEl = document.getElementById('focus-task-title');
+        const notesEl = document.getElementById('focus-task-notes');
+        const listPill = document.getElementById('focus-task-list-pill');
+        const listName = document.getElementById('focus-task-list-name');
+        const listDot = document.getElementById('focus-task-dot');
+        const completeBtn = document.getElementById('btn-focus-complete');
+
+        if (task) {
+          const list = getListById(task.listId);
+          titleEl.textContent = task.title;
+          notesEl.textContent = task.notes || 'Stay present. One step at a time.';
+          listPill.classList.remove('hidden');
+          listName.textContent = list ? list.name : 'Tasks';
+          listDot.style.backgroundColor = list ? list.color : '#3B82F6';
+          completeBtn.disabled = false;
+          completeBtn.style.opacity = '1';
+        } else {
+          titleEl.textContent = 'All tasks completed!';
+          notesEl.textContent = 'You cleared your queue. Take a breather or add a new task.';
+          listPill.classList.add('hidden');
+          completeBtn.disabled = true;
+          completeBtn.style.opacity = '0.45';
+        }
+
+        updateFocusTimerUI();
+      }
+
+      function updateFocusTimerUI() {
+        const m = String(Math.floor(uiState.focusSecondsLeft / 60)).padStart(2, '0');
+        const s = String(uiState.focusSecondsLeft % 60).padStart(2, '0');
+        document.getElementById('focus-timer-display').textContent = `${m}:${s}`;
+
+        const circumference = 502.65;
+        const progress = 1 - uiState.focusSecondsLeft / uiState.focusDurationSec;
+        document.getElementById('focus-timer-ring').style.strokeDashoffset = circumference * progress;
+
+        document.getElementById('focus-toggle-icon').textContent = uiState.focusRunning ? 'pause' : 'play_arrow';
+        document.getElementById('focus-toggle-text').textContent = uiState.focusRunning ? 'Pause' : 'Start';
+        document.getElementById('focus-timer-status').textContent = uiState.focusRunning
+          ? 'Focusing'
+          : (uiState.focusSecondsLeft < uiState.focusDurationSec ? 'Paused' : 'Ready');
+      }
+
+      function startFocusTimer() {
+        if (uiState.focusRunning) return;
+        uiState.focusRunning = true;
+        updateFocusTimerUI();
+        uiState.focusInterval = setInterval(() => {
+          if (uiState.focusSecondsLeft > 0) {
+            uiState.focusSecondsLeft--;
+            updateFocusTimerUI();
+          } else {
+            pauseFocusTimer();
+            showSnackbar('25-minute focus session complete!', false);
+          }
+        }, 1000);
+      }
+
+      function pauseFocusTimer() {
+        uiState.focusRunning = false;
+        clearInterval(uiState.focusInterval);
+        uiState.focusInterval = null;
+        updateFocusTimerUI();
+      }
+
+      function resetFocusTimer() {
+        pauseFocusTimer();
+        uiState.focusSecondsLeft = uiState.focusDurationSec;
+        updateFocusTimerUI();
+      }
+
+      /* ----------------------------------------------------------------------
+         9. TASK & LIST MUTATIONS
+         ---------------------------------------------------------------------- */
+      function addTask(title) {
+        const clean = title.trim();
+        if (!clean) return;
+
+        const newTask = {
+          id: generateId('t'),
+          title: clean,
+          notes: '',
+          listId: uiState.quickAdd.listId || data.lists[0].id,
+          dueDate: uiState.quickAdd.dueDate || (uiState.activeNav === 'today' ? TODAY_ISO : ''),
+          starred: uiState.quickAdd.starred || uiState.activeNav === 'starred',
+          completed: false,
+          createdAt: Date.now(),
+          subtasks: []
+        };
+
+        data.tasks.unshift(newTask);
+        saveData();
+        renderAll();
+        showSnackbar('Task added', false);
+      }
+
+      function toggleTaskComplete(taskId) {
+        const task = data.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        task.completed = !task.completed;
+        saveData();
+        renderAll();
+        if (task.completed) showSnackbar('Task completed', false);
+      }
+
+      function toggleTaskStar(taskId) {
+        const task = data.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        task.starred = !task.starred;
+        saveData();
+        renderAll();
+      }
+
+      function deleteTask(taskId) {
+        const index = data.tasks.findIndex(t => t.id === taskId);
+        if (index === -1) return;
+
+        uiState.undoSnapshot = JSON.parse(JSON.stringify(data.tasks));
+        data.tasks.splice(index, 1);
+        if (uiState.selectedTaskId === taskId) closeInspector();
+        saveData();
+        renderAll();
+        showSnackbar('Task deleted', true);
+      }
+
+      function clearCompletedInCurrentView() {
+        const navTasks = getTasksForNav(uiState.activeNav);
+        const completedIds = new Set(navTasks.filter(t => t.completed).map(t => t.id));
+        if (completedIds.size === 0) return;
+
+        uiState.undoSnapshot = JSON.parse(JSON.stringify(data.tasks));
+        data.tasks = data.tasks.filter(t => !completedIds.has(t.id));
+        if (completedIds.has(uiState.selectedTaskId)) closeInspector();
+        saveData();
+        renderAll();
+        showSnackbar(`Cleared ${completedIds.size} completed task${completedIds.size > 1 ? 's' : ''}`, true);
+      }
+
+      function undoLastDeletion() {
+        if (!uiState.undoSnapshot) return;
+        data.tasks = uiState.undoSnapshot;
+        uiState.undoSnapshot = null;
+        saveData();
+        renderAll();
+        hideSnackbar();
+      }
+
+      /* ----------------------------------------------------------------------
+         10. SNACKBAR, MODALS & DRAWERS
+         ---------------------------------------------------------------------- */
+      function showSnackbar(message, allowUndo = false) {
+        const sb = document.getElementById('m3-snackbar');
+        document.getElementById('snackbar-message').textContent = message;
+        document.getElementById('snackbar-undo-btn').classList.toggle('hidden', !allowUndo);
+
+        sb.classList.add('show');
+        clearTimeout(uiState.snackbarTimer);
+        uiState.snackbarTimer = setTimeout(hideSnackbar, allowUndo ? 5000 : 2600);
+      }
+
+      function hideSnackbar() {
+        document.getElementById('m3-snackbar').classList.remove('show');
+      }
+
+      function openCreateListModal() {
+        const modal = document.getElementById('create-list-modal');
+        const picker = document.getElementById('new-list-color-picker');
+        uiState.selectedNewListColor = LIST_DOT_COLORS[0];
+
+        picker.innerHTML = LIST_DOT_COLORS.map(color => `
+          <button type="button"
+                  data-pick-color="${color}"
+                  class="w-8 h-8 rounded-full cursor-pointer transition-transform hover:scale-110 ${color === uiState.selectedNewListColor ? 'ring-2 ring-offset-2 ring-[var(--md-sys-color-primary)]' : ''}"
+                  style="background-color: ${color};"
+                  aria-label="Pick color ${color}"></button>
+        `).join('');
+
+        picker.querySelectorAll('[data-pick-color]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            uiState.selectedNewListColor = btn.dataset.pickColor;
+            picker.querySelectorAll('[data-pick-color]').forEach(b => {
+              const active = b.dataset.pickColor === uiState.selectedNewListColor;
+              b.classList.toggle('ring-2', active);
+              b.classList.toggle('ring-offset-2', active);
+              b.classList.toggle('ring-[var(--md-sys-color-primary)]', active);
+            });
+          });
+        });
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        const input = document.getElementById('new-list-name');
+        input.value = '';
+        setTimeout(() => input.focus(), 60);
+      }
+
+      function closeCreateListModal() {
+        const modal = document.getElementById('create-list-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function openMobileDrawer() {
+        document.getElementById('sidebar-desktop').classList.remove('-translate-x-full');
+        document.getElementById('mobile-drawer-backdrop').classList.remove('hidden');
+      }
+
+      function closeMobileDrawer() {
+        document.getElementById('sidebar-desktop').classList.add('-translate-x-full');
+        document.getElementById('mobile-drawer-backdrop').classList.add('hidden');
+      }
+
+      function closeFabMenu() {
+        const menu = document.getElementById('fab-menu');
+        const btn = document.getElementById('fab-main-btn');
+        menu.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+
+      /* ----------------------------------------------------------------------
+         11. EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      function initEvents() {
+        // 4-Seed Palette Switcher
+        document.querySelectorAll('.palette-swatch').forEach(btn => {
+          btn.addEventListener('click', () => {
+            prefs.theme = btn.dataset.seed;
+            savePrefs();
+            applyTheme();
+          });
+        });
+
+        // Light / Dark Toggle
+        document.getElementById('btn-theme-mode').addEventListener('click', () => {
+          prefs.mode = prefs.mode === 'light' ? 'dark' : 'light';
+          savePrefs();
+          applyTheme();
+        });
+
+        // Ambient Glow & Translucency Toggle
+        document.getElementById('btn-ambient-toggle').addEventListener('click', () => {
+          prefs.ambient = !prefs.ambient;
+          savePrefs();
+          applyTheme();
+          showSnackbar(prefs.ambient ? 'Ambient glow & frosted glass enabled' : 'Standard opaque M3 surfaces enabled', false);
+        });
+
+        // Mobile Drawer
+        document.getElementById('btn-mobile-menu').addEventListener('click', openMobileDrawer);
+        document.getElementById('btn-close-mobile-menu').addEventListener('click', closeMobileDrawer);
+        document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeMobileDrawer);
+
+        // Search
+        const searchInput = document.getElementById('global-search');
+        const clearSearchBtn = document.getElementById('btn-clear-search');
+        const searchKbd = document.getElementById('search-kbd');
+
+        searchInput.addEventListener('input', () => {
+          uiState.searchQuery = searchInput.value;
+          const hasText = uiState.searchQuery.length > 0;
+          clearSearchBtn.classList.toggle('hidden', !hasText);
+          clearSearchBtn.classList.toggle('flex', hasText);
+          searchKbd.classList.toggle('md:inline-flex', !hasText);
+          renderTasksStage();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          uiState.searchQuery = '';
+          clearSearchBtn.classList.add('hidden');
+          clearSearchBtn.classList.remove('flex');
+          searchKbd.classList.add('md:inline-flex');
+          renderTasksStage();
+          searchInput.focus();
+        });
+
+        // View Switcher
+        document.getElementById('btn-view-list').addEventListener('click', () => {
+          uiState.viewMode = 'list';
+          renderAll();
+        });
+        document.getElementById('btn-view-board').addEventListener('click', () => {
+          uiState.viewMode = 'board';
+          renderAll();
+        });
+
+        // Quick-Add Form
+        document.getElementById('quick-add-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('quick-add-input');
+          addTask(input.value);
+          input.value = '';
+          uiState.quickAdd.starred = false;
+          if (uiState.activeNav !== 'today') uiState.quickAdd.dueDate = '';
+          renderQuickAddControls();
+        });
+
+        document.getElementById('qa-chip-today').addEventListener('click', () => {
+          uiState.quickAdd.dueDate = uiState.quickAdd.dueDate === TODAY_ISO ? '' : TODAY_ISO;
+          renderQuickAddControls();
+        });
+
+        document.getElementById('qa-chip-tomorrow').addEventListener('click', () => {
+          uiState.quickAdd.dueDate = uiState.quickAdd.dueDate === TOMORROW_ISO ? '' : TOMORROW_ISO;
+          renderQuickAddControls();
+        });
+
+        document.getElementById('qa-date-input').addEventListener('change', (e) => {
+          uiState.quickAdd.dueDate = e.target.value;
+          renderQuickAddControls();
+        });
+
+        document.getElementById('qa-chip-star').addEventListener('click', () => {
+          uiState.quickAdd.starred = !uiState.quickAdd.starred;
+          renderQuickAddControls();
+        });
+
+        document.getElementById('qa-list-select').addEventListener('change', (e) => {
+          uiState.quickAdd.listId = e.target.value;
+        });
+
+        // Completed Accordion
+        document.getElementById('btn-toggle-completed').addEventListener('click', () => {
+          uiState.completedExpanded = !uiState.completedExpanded;
+          renderTasksStage();
+        });
+        document.getElementById('btn-clear-completed').addEventListener('click', clearCompletedInCurrentView);
+
+        // Inspector Controls
+        document.getElementById('btn-close-inspector').addEventListener('click', closeInspector);
+        document.getElementById('inspector-backdrop').addEventListener('click', closeInspector);
+
+        document.getElementById('insp-checkbox').addEventListener('click', () => {
+          if (uiState.selectedTaskId) toggleTaskComplete(uiState.selectedTaskId);
+        });
+
+        document.getElementById('insp-star-btn').addEventListener('click', () => {
+          if (uiState.selectedTaskId) toggleTaskStar(uiState.selectedTaskId);
+        });
+
+        document.getElementById('insp-focus-btn').addEventListener('click', () => {
+          if (uiState.selectedTaskId) openFocusMode(uiState.selectedTaskId);
+        });
+
+        document.getElementById('insp-title').addEventListener('input', (e) => {
+          const task = data.tasks.find(t => t.id === uiState.selectedTaskId);
+          if (task) {
+            task.title = e.target.value;
+            saveData();
+            renderTasksStage();
+          }
+        });
+
+        document.getElementById('insp-notes').addEventListener('input', (e) => {
+          const task = data.tasks.find(t => t.id === uiState.selectedTaskId);
+          if (task) {
+            task.notes = e.target.value;
+            saveData();
+            renderTasksStage();
+          }
+        });
+
+        document.getElementById('insp-date').addEventListener('change', (e) => {
+          const task = data.tasks.find(t => t.id === uiState.selectedTaskId);
+          if (task) {
+            task.dueDate = e.target.value;
+            saveData();
+            renderAll();
+          }
+        });
+
+        document.getElementById('insp-clear-date').addEventListener('click', () => {
+          const task = data.tasks.find(t => t.id === uiState.selectedTaskId);
+          if (task) {
+            task.dueDate = '';
+            saveData();
+            renderAll();
+          }
+        });
+
+        document.querySelectorAll('.insp-date-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const task = data.tasks.find(t => t.id === uiState.selectedTaskId);
+            if (!task) return;
+            const p = btn.dataset.preset;
+            if (p === 'today') task.dueDate = TODAY_ISO;
+            if (p === 'tomorrow') task.dueDate = TOMORROW_ISO;
+            if (p === 'nextweek') task.dueDate = formatDateISO(7);
+            saveData();
+            renderAll();
+          });
+        });
+
+        document.getElementById('insp-list-select').addEventListener('change', (e) => {
+          const task = data.tasks.find(t => t.id === uiState.selectedTaskId);
+          if (task) {
+            task.listId = e.target.value;
+            saveData();
+            renderAll();
+          }
+        });
+
+        document.getElementById('insp-add-subtask-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const task = data.tasks.find(t => t.id === uiState.selectedTaskId);
+          const input = document.getElementById('insp-new-subtask');
+          const text = input.value.trim();
+          if (task && text) {
+            task.subtasks = task.subtasks || [];
+            task.subtasks.push({ id: generateId('st'), title: text, completed: false });
+            input.value = '';
+            saveData();
+            renderAll();
+          }
+        });
+
+        document.getElementById('insp-delete-btn').addEventListener('click', () => {
+          if (uiState.selectedTaskId) deleteTask(uiState.selectedTaskId);
+        });
+
+        // Snackbar Undo
+        document.getElementById('snackbar-undo-btn').addEventListener('click', undoLastDeletion);
+
+        // Create List Modal
+        document.getElementById('btn-create-list-sidebar').addEventListener('click', openCreateListModal);
+        document.getElementById('btn-cancel-list-modal').addEventListener('click', closeCreateListModal);
+        document.getElementById('create-list-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'create-list-modal') closeCreateListModal();
+        });
+
+        document.getElementById('create-list-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('new-list-name').value.trim();
+          if (!name) return;
+          const newList = {
+            id: generateId('list'),
+            name,
+            color: uiState.selectedNewListColor
+          };
+          data.lists.push(newList);
+          uiState.activeNav = newList.id;
+          uiState.quickAdd.listId = newList.id;
+          saveData();
+          closeCreateListModal();
+          renderAll();
+          showSnackbar(`Created list "${name}"`, false);
+        });
+
+        // Expressive FAB Menu
+        const fabMenu = document.getElementById('fab-menu');
+        const fabMain = document.getElementById('fab-main-btn');
+
+        fabMain.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = fabMenu.classList.toggle('open');
+          fabMain.classList.toggle('open', isOpen);
+          fabMain.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.getElementById('fab-action-task').addEventListener('click', () => {
+          closeFabMenu();
+          const input = document.getElementById('quick-add-input');
+          input.focus();
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        document.getElementById('fab-action-focus').addEventListener('click', () => {
+          closeFabMenu();
+          openFocusMode();
+        });
+
+        document.getElementById('btn-sidebar-focus').addEventListener('click', () => {
+          closeMobileDrawer();
+          openFocusMode();
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!fabMenu.contains(e.target)) closeFabMenu();
+        });
+
+        // Focus Mode Overlay Controls
+        document.getElementById('btn-close-focus').addEventListener('click', closeFocusMode);
+        document.getElementById('focus-overlay').addEventListener('click', (e) => {
+          if (e.target.id === 'focus-overlay') closeFocusMode();
+        });
+
+        document.getElementById('btn-focus-toggle').addEventListener('click', () => {
+          if (uiState.focusRunning) pauseFocusTimer();
+          else startFocusTimer();
+        });
+
+        document.getElementById('btn-focus-reset').addEventListener('click', resetFocusTimer);
+
+        document.getElementById('btn-focus-next').addEventListener('click', () => {
+          const next = getNextActiveTask(uiState.focusTaskId);
+          uiState.focusTaskId = next ? next.id : null;
+          renderFocusOverlay();
+        });
+
+        document.getElementById('btn-focus-complete').addEventListener('click', () => {
+          if (!uiState.focusTaskId) return;
+          toggleTaskComplete(uiState.focusTaskId);
+          const next = getNextActiveTask();
+          uiState.focusTaskId = next ? next.id : null;
+          resetFocusTimer();
+          renderFocusOverlay();
+        });
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+          const tag = document.activeElement?.tagName;
+          const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+          if (e.key === 'Escape') {
+            if (uiState.focusOpen) closeFocusMode();
+            closeCreateListModal();
+            closeFabMenu();
+            closeInspector();
+            if (isTyping) document.activeElement.blur();
+            return;
+          }
+
+          if (isTyping || uiState.focusOpen) return;
+
+          if (e.key === '/') {
+            e.preventDefault();
+            document.getElementById('global-search').focus();
+          } else if (e.key.toLowerCase() === 'n') {
+            e.preventDefault();
+            document.getElementById('quick-add-input').focus();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         12. BOOTSTRAP
+         ---------------------------------------------------------------------- */
+      applyTheme();
+      initEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

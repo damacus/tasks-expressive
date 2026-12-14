@@ -1,0 +1,37 @@
+# Local development PostgreSQL for Tasks Expressive.
+#
+# 1. Start PostgreSQL:
+#      docker compose up -d
+#
+# 2. Run the Go server locally without an OIDC IdP (opt-in dev auth bypass creates a real DB session;
+#    visit http://localhost:8080 and sign in, or /auth/login?user=alice / ?user=bob to test isolation):
+#      DATABASE_URL="postgres://tasks:tasks_dev_password@127.0.0.1:5432/tasks?sslmode=disable" \
+#      SESSION_SECRET="dev-only-secret-change-me-at-least-32-bytes-long" \
+#      COOKIE_SECURE=false \
+#      DEV_AUTH_BYPASS=true \
+#      go run ./cmd/server
+#
+# 3. Run PostgreSQL-backed store integration tests:
+#      TEST_DATABASE_URL="postgres://tasks:tasks_dev_password@127.0.0.1:5432/tasks?sslmode=disable" \
+#      go test -race ./...
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tasks
+      POSTGRES_USER: tasks
+      POSTGRES_PASSWORD: tasks_dev_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tasks -d tasks"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

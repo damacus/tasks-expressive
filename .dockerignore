@@ -1,0 +1,23 @@
+# Git & VCS
+.git
+.github
+.gitignore
+
+# Deployment manifests, docs, and prototypes
+deploy
+prototype
+tasks_expressive.html
+compose.yaml
+*.md
+
+# Secrets & local environment files
+.env
+.env.*
+
+# Build artifacts & local caches
+web/build/node_modules
+bin
+dist
+*.test
+coverage.*
+.DS_Store
