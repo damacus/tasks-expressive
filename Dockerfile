@@ -21,7 +21,7 @@ RUN cd web/build && npm run build
 # ---------------------------------------------------------------------------
 # Stage 1: Cross-compile static Go binary with embedded frontend assets
 # ---------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM golang:1.24-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
 WORKDIR /src
 
 ARG TARGETOS
