@@ -57,7 +57,7 @@ func TestOIDCPKCEFlowWithUserInfoFallbackAndSlidingRenewal(t *testing.T) {
 	st := store.NewMemoryStore()
 	svc := auth.NewService(cfg, st, nil, idp.HTTPServer.Client())
 
-	baseTime := time.Date(2026, 11, 19, 12, 0, 0, 0, time.UTC)
+	baseTime := time.Now().UTC().Truncate(time.Second)
 	now := baseTime
 	svc.SetClock(func() time.Time { return now })
 
