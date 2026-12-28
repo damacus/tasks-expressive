@@ -3,7 +3,7 @@
 # ---------------------------------------------------------------------------
 # Stage 0: Compile Tailwind CSS (architecture-independent static asset build)
 # ---------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM node:22-alpine AS frontend
+FROM --platform=$BUILDPLATFORM node:26-alpine AS frontend
 WORKDIR /src
 
 COPY web/build/package*.json ./web/build/
