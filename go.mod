@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/coreos/go-oidc/v3 v3.22.0
 	github.com/google/uuid v1.6.0
-	github.com/jackc/pgx/v5 v5.14.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/pressly/goose/v3 v3.30.2
 	golang.org/x/oauth2 v0.38.0
 )
